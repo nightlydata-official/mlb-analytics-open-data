@@ -1,0 +1,44 @@
+{
+ "title": "MLB Analytics Open Data (Dugout Nightly)",
+ "upload_type": "dataset",
+ "description": "<p>Weekly MLB batting and pitching with expected stats, pitch arsenals, games, ballparks and run value models. Updated weekly from <a href=\"https://dugoutnightly.com\">dugoutnightly.com</a>.</p>",
+ "creators": [
+  {
+   "name": "Dugout Nightly",
+   "affiliation": "CR OU OÜ"
+  }
+ ],
+ "license": "cc-by-4.0",
+ "access_right": "open",
+ "version": "2026.12.07",
+ "keywords": [
+  "baseball",
+  "sports",
+  "tabular",
+  "mlb",
+  "sports analytics",
+  "open data"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "https://dugoutnightly.com/data-license",
+   "relation": "isDocumentedBy",
+   "resource_type": "dataset"
+  },
+  {
+   "identifier": "https://github.com/nightlydata-official/mlb-analytics-open-data",
+   "relation": "isIdenticalTo",
+   "resource_type": "dataset"
+  },
+  {
+   "identifier": "https://huggingface.co/datasets/nightlydata/mlb-analytics-open-data",
+   "relation": "isIdenticalTo",
+   "resource_type": "dataset"
+  },
+  {
+   "identifier": "https://www.kaggle.com/datasets/nightlydata/mlb-analytics-open-data",
+   "relation": "isIdenticalTo",
+   "resource_type": "dataset"
+  }
+ ]
+}

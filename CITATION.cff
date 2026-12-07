@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "MLB Analytics Open Data (Dugout Nightly)"
+abstract: "Weekly MLB batting and pitching with expected stats, pitch arsenals, games, ballparks and run value models. Updated weekly from https://dugoutnightly.com."
+authors:
+  - name: "Dugout Nightly"
+    website: "https://dugoutnightly.com"
+version: "2026.12.07"
+date-released: "2026-12-07"
+license: CC-BY-4.0
+url: "https://dugoutnightly.com/data-license"
+repository: "https://github.com/nightlydata-official/mlb-analytics-open-data"
+keywords:
+  - "baseball"
+  - "sports"
+  - "tabular"
+  - "mlb"
+  - "sports analytics"
+  - "open data"

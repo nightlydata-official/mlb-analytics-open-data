@@ -1,0 +1,31 @@
+venue_id,name,city,state,country,lat,lon,elevation,roof,turf,capacity,azimuth,left_line,left_field,left_center,center,right_center,right_field,right_line
+32,American Family Field,Milwaukee,WI,USA,43.0284,-87.971,597,Retractable,Grass,40100,129,344,,371,400,374,,345
+1,Angel Stadium,Anaheim,CA,USA,33.8002,-117.8824,151,Open,Grass,45517,43.61,330,347,389,396,365,348,330
+2889,Busch Stadium,St. Louis,MO,USA,38.6226,-90.1929,460,Open,Grass,43435,62,336,,375,400,375,,335
+15,Chase Field,Phoenix,AZ,USA,33.4453,-112.0667,1086,Retractable,Artificial Turf,48405,0,328,376,412,407,414,376,335
+3289,Citi Field,Flushing,NY,USA,40.7575,-73.8456,10,Open,Grass,41922,13,335,358,370,408,380,370,330
+2681,Citizens Bank Park,Philadelphia,PA,USA,39.9054,-75.1672,20,Open,Grass,43651,9,329,369,381,401,398,369,330
+2394,Comerica Park,Detroit,MI,USA,42.3391,-83.0487,600,Open,Grass,41083,150,345,,370,420,365,,330
+19,Coors Field,Denver,CO,USA,39.756,-104.9941,5190,Open,Grass,50480,4,347,390,420,415,424,375,350
+2392,Daikin Park,Houston,TX,USA,29.757,-95.3555,45,Retractable,Grass,41168,343,315,,362,409,373,,326
+22,Dodger Stadium,Los Angeles,CA,USA,34.0737,-118.2405,515,Open,Grass,56000,26,330,,385,395,385,,330
+3,Fenway Park,Boston,MA,USA,42.3465,-71.0974,21,Open,Grass,37755,45,310,379,390,420,380,,302
+5325,Globe Life Field,Arlington,TX,USA,32.7473,-97.0818,545,Retractable,Artificial Turf,40518,30,329,,372,407,374,,326
+2602,Great American Ball Park,Cincinnati,OH,USA,39.0974,-84.5066,535,Open,Grass,42319,122,328,,379,404,370,,325
+7,Kauffman Stadium,Kansas City,MO,USA,39.0516,-94.4805,856,Open,Grass,37903,46,330,364,385,410,385,364,330
+3309,Nationals Park,Washington,DC,USA,38.8729,-77.0075,35,Open,Grass,41376,28,336,,377,402,370,,335
+2395,Oracle Park,San Francisco,CA,USA,37.7784,-122.3894,0,Open,Grass,41311,85,339,,399,391,415,,309
+2,Oriole Park at Camden Yards,Baltimore,MD,USA,39.2838,-76.6217,33,Open,Grass,45474,31,333,363,376,410,373,,318
+31,PNC Park,Pittsburgh,PA,USA,40.4469,-80.0058,780,Open,Grass,38705,116,325,389,410,399,375,,320
+2680,Petco Park,San Diego,CA,USA,32.7079,-117.1573,23,Open,Grass,39909,0,336,,386,396,391,,322
+5,Progressive Field,Cleveland,OH,USA,41.4959,-81.6853,653,Open,Grass,34830,0,325,370,410,405,375,,325
+4,Rate Field,Chicago,IL,USA,41.83,-87.6342,595,Open,Grass,40126,127,330,,377,400,372,,335
+14,Rogers Centre,Toronto,ON,Canada,43.6416,-79.3891,270,Retractable,Artificial Turf,39150,345,328,,375,404,375,,328
+2529,Sutter Health Park,Sacramento,CA,USA,38.5799,-121.5125,24,Open,Grass,13416,46,330,,380,403,380,,325
+680,T-Mobile Park,Seattle,WA,USA,47.5913,-122.3325,10,Retractable,Grass,47378,49,331,,390,405,387,,327
+3312,Target Field,Minneapolis,MN,USA,44.9818,-93.2779,828,Open,Grass,38544,129,339,,377,404,367,,328
+12,Tropicana Field,St. Petersburg,FL,USA,27.7678,-82.6525,15,Dome,Artificial Turf,25025,359,315,370,410,404,404,370,322
+4705,Truist Park,Atlanta,GA,USA,33.8907,-84.4676,1001,Open,Grass,40684,145,335,375,385,400,375,,325
+17,Wrigley Field,Chicago,IL,USA,41.9482,-87.6555,595,Open,Grass,41298,37,355,,368,400,368,,353
+3313,Yankee Stadium,Bronx,NY,USA,40.8292,-73.9265,55,Open,Grass,46537,75,318,,399,408,385,,314
+4169,loanDepot park,Miami,FL,USA,25.778,-80.2195,10,Retractable,Artificial Turf,37446,128,344,,386,407,392,,335
