@@ -3,7 +3,7 @@
  "title": "MLB Analytics Open Data (Dugout Nightly)",
  "description": "Weekly MLB batting and pitching with expected stats, pitch arsenals, games, ballparks and run value models. Updated weekly from https://dugoutnightly.com.",
  "version": "2026.12.07",
- "created": "2026-12-07T11:07:21.295Z",
+ "created": "2026-12-07T11:21:57.062Z",
  "homepage": "https://dugoutnightly.com/data-license",
  "licenses": [
   {

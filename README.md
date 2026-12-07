@@ -27,6 +27,7 @@ ds = load_dataset("nightlydata/mlb-analytics-open-data", "teams")
 - GitHub: https://github.com/nightlydata-official/mlb-analytics-open-data
 - Hugging Face: https://huggingface.co/datasets/nightlydata/mlb-analytics-open-data
 - Kaggle: https://www.kaggle.com/datasets/nightlydata/mlb-analytics-open-data
+- Zenodo (monthly versions with a DOI): https://doi.org/10.5281/zenodo.24930467
 - Live JSON API: https://dugoutnightly.com/api/open
 - Column types and descriptions: `datapackage.json`
 
@@ -105,6 +106,8 @@ Win expectancy by inning, half, outs, base state and score difference.
 Live JSON: https://dugoutnightly.com/api/open?part=win-expectancy
 
 ## How to cite
+DOI: [10.5281/zenodo.24930467](https://doi.org/10.5281/zenodo.24930467) (Zenodo, always resolves to the latest version)
+
 
 > Source: Dugout Nightly, dugoutnightly.com (CC BY 4.0)
 
@@ -117,7 +120,8 @@ Full terms: https://dugoutnightly.com/data-license
   author    = {Dugout Nightly},
   year      = {2026},
   publisher = {Zenodo},
-  url       = {https://dugoutnightly.com/data-license}
+  url       = {https://dugoutnightly.com/data-license},
+  doi       = {10.5281/zenodo.24930467}
 }
 ```
 

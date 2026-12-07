@@ -8,6 +8,7 @@ authors:
     website: "https://dugoutnightly.com"
 version: "2026.12.07"
 date-released: "2026-12-07"
+doi: "10.5281/zenodo.24930467"
 license: CC-BY-4.0
 url: "https://dugoutnightly.com/data-license"
 repository: "https://github.com/nightlydata-official/mlb-analytics-open-data"
