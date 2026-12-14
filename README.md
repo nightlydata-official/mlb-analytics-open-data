@@ -3,7 +3,7 @@
 
 Weekly MLB batting and pitching with expected stats, pitch arsenals, games, ballparks and run value models. Updated every week from the live data on [dugoutnightly.com](https://dugoutnightly.com/data-license?utm_source=github).
 
-Last update: **2026-12-07** · 12 tables · License: **CC BY 4.0**
+Last update: **2026-12-14** · 12 tables · License: **CC BY 4.0**
 
 ## Quick start
 
