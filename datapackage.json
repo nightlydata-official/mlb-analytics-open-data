@@ -2,8 +2,8 @@
  "name": "mlb-analytics-open-data",
  "title": "MLB Analytics Open Data (Dugout Nightly)",
  "description": "Weekly MLB batting and pitching with expected stats, pitch arsenals, games, ballparks and run value models. Updated weekly from https://dugoutnightly.com.",
- "version": "2026.12.14",
- "created": "2026-12-14T06:03:53.317Z",
+ "version": "2026.12.15",
+ "created": "2026-12-15T19:41:23.555Z",
  "homepage": "https://dugoutnightly.com/data-license",
  "licenses": [
   {
@@ -39,7 +39,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "description": "Team season metrics: record, runs, Pythagorean and expected wins, luck, batting (wOBA, xwOBA, wRC+, barrel %) and pitching (ERA, FIP, K %, xwOBA allowed, velocity).",
+   "description": "Team season metrics: record, runs scored and allowed, Pythagorean wins, expected wins, luck, batting (wOBA, xwOBA, wRC+, barrel %, chase %) and pitching (ERA, FIP, K %, xwOBA allowed, velocity).",
    "schema": {
     "fields": [
      {
@@ -196,7 +196,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "description": "Batter season lines (25+ plate appearances) with wOBA, expected batting average (xBA), expected wOBA (xwOBA), wRC+, RE24, WPA, exit velocity and swing decisions.",
+   "description": "Batter season lines (25+ plate appearances): counting stats plus wOBA, expected batting average (xBA), expected wOBA (xwOBA), wRC+, run expectancy (RE24), win probability added (WPA), exit velocity, barrel %, swing decisions.",
    "schema": {
     "fields": [
      {
@@ -393,7 +393,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "description": "Pitcher season lines (25+ batters faced) with ERA, FIP, K %, BB %, wOBA and xwOBA allowed, RE24, WPA, velocity, whiff % and CSW %.",
+   "description": "Pitcher season lines (25+ batters faced): counting stats plus ERA, FIP, K %, BB %, wOBA and xwOBA allowed, RE24, WPA, velocity, whiff %, CSW %.",
    "schema": {
     "fields": [
      {
@@ -570,7 +570,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "description": "Every pitcher's arsenal (25+ pitches of a type): usage overall and by batter hand, velocity, spin, induced vertical break, horizontal break, extension, whiff %, chase %, CSW %, xwOBA.",
+   "description": "Every pitcher's arsenal (25+ pitches of a type): usage overall and by batter hand, velocity, spin, induced vertical break, horizontal break, extension, whiff %, chase %, CSW %, xwOBA on contact.",
    "schema": {
     "fields": [
      {
@@ -672,7 +672,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "description": "Every finished game of the season: date, teams, score, innings, hits, errors, ballpark, attendance and duration.",
+   "description": "Every finished game this season: date, teams, score, innings, hits, errors, ballpark, attendance and duration.",
    "schema": {
     "fields": [
      {
@@ -764,7 +764,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "description": "Every MLB ballpark: location, elevation, roof, surface, capacity, orientation and outfield wall distances.",
+   "description": "Every ballpark: location, elevation, roof, surface, capacity, orientation and the official outfield wall distances.",
    "schema": {
     "fields": [
      {
@@ -908,7 +908,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "description": "Linear weights: run value of each batting event and the wOBA weights and scale.",
+   "description": "Linear weights: run value of each event (single, double, walk, strikeout and so on) and the wOBA weights and scale.",
    "schema": {
     "fields": [
      {
@@ -950,7 +950,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "description": "Expected-stats model: expected batting average and wOBA by exit velocity and launch angle.",
+   "description": "Expected-stats model: expected batting average and expected wOBA for every 1 mph exit velocity by 2 degree launch angle bin, with calibration.",
    "schema": {
     "fields": [
      {
@@ -982,7 +982,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "description": "Expected-stats model: expected batting average and wOBA by exit velocity and launch angle.",
+   "description": "Expected-stats model: expected batting average and expected wOBA for every 1 mph exit velocity by 2 degree launch angle bin, with calibration.",
    "schema": {
     "fields": [
      {
@@ -1014,7 +1014,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "description": "Win expectancy by inning, half, outs, base state and score difference.",
+   "description": "Home win probability by inning, half, outs, base state and score difference (home minus away, -10 to +10), with calibration.",
    "schema": {
     "fields": [
      {
@@ -1056,7 +1056,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "description": "Win expectancy by inning, half, outs, base state and score difference.",
+   "description": "Home win probability by inning, half, outs, base state and score difference (home minus away, -10 to +10), with calibration.",
    "schema": {
     "fields": [
      {
@@ -1077,6 +1077,4956 @@
      {
       "name": "actual",
       "description": "Actual",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "team-records",
+   "path": "data/team-records.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Team record splits for the regular season, one row per club: home and away, one-run, blowout (5+ runs), extra-inning, day and night, division and interleague records, shutouts, runs, longest winning and losing streaks.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "league",
+      "description": "League",
+      "type": "string"
+     },
+     {
+      "name": "division",
+      "description": "Division",
+      "type": "string"
+     },
+     {
+      "name": "g",
+      "description": "Games",
+      "type": "integer"
+     },
+     {
+      "name": "w",
+      "description": "Wins",
+      "type": "integer"
+     },
+     {
+      "name": "l",
+      "description": "Losses",
+      "type": "integer"
+     },
+     {
+      "name": "home_w",
+      "description": "Home wins",
+      "type": "integer"
+     },
+     {
+      "name": "home_l",
+      "description": "Home losses",
+      "type": "integer"
+     },
+     {
+      "name": "away_w",
+      "description": "Away wins",
+      "type": "integer"
+     },
+     {
+      "name": "away_l",
+      "description": "Away losses",
+      "type": "integer"
+     },
+     {
+      "name": "one_run_w",
+      "description": "One run wins",
+      "type": "integer"
+     },
+     {
+      "name": "one_run_l",
+      "description": "One run losses",
+      "type": "integer"
+     },
+     {
+      "name": "blowout_w",
+      "description": "Blowout wins",
+      "type": "integer"
+     },
+     {
+      "name": "blowout_l",
+      "description": "Blowout losses",
+      "type": "integer"
+     },
+     {
+      "name": "extra_inning_w",
+      "description": "Extra inning wins",
+      "type": "integer"
+     },
+     {
+      "name": "extra_inning_l",
+      "description": "Extra inning losses",
+      "type": "integer"
+     },
+     {
+      "name": "day_w",
+      "description": "Day wins",
+      "type": "integer"
+     },
+     {
+      "name": "day_l",
+      "description": "Day losses",
+      "type": "integer"
+     },
+     {
+      "name": "night_w",
+      "description": "Night wins",
+      "type": "integer"
+     },
+     {
+      "name": "night_l",
+      "description": "Night losses",
+      "type": "integer"
+     },
+     {
+      "name": "division_w",
+      "description": "Division wins",
+      "type": "integer"
+     },
+     {
+      "name": "division_l",
+      "description": "Division losses",
+      "type": "integer"
+     },
+     {
+      "name": "interleague_w",
+      "description": "Interleague wins",
+      "type": "integer"
+     },
+     {
+      "name": "interleague_l",
+      "description": "Interleague losses",
+      "type": "integer"
+     },
+     {
+      "name": "shutouts_pitched",
+      "description": "Shutouts pitched",
+      "type": "integer"
+     },
+     {
+      "name": "times_shut_out",
+      "description": "Times shut out",
+      "type": "integer"
+     },
+     {
+      "name": "runs_scored",
+      "description": "Runs scored",
+      "type": "integer"
+     },
+     {
+      "name": "runs_allowed",
+      "description": "Runs allowed",
+      "type": "integer"
+     },
+     {
+      "name": "longest_win_streak",
+      "description": "Longest win streak",
+      "type": "integer"
+     },
+     {
+      "name": "longest_losing_streak",
+      "description": "Longest losing streak",
+      "type": "integer"
+     }
+    ]
+   }
+  },
+  {
+   "name": "team-game-logs",
+   "path": "data/team-game-logs.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Team game logs, one row per club per finished game (regular season and postseason): opponent, score, result, running record, starting pitcher, the club's wOBA and xwOBA that day, our pre-game win probability, days since the last game and miles travelled from the previous ballpark.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "game_pk",
+      "description": "Game pk",
+      "type": "integer"
+     },
+     {
+      "name": "game_type",
+      "description": "Game type",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "opponent",
+      "description": "Opponent",
+      "type": "string"
+     },
+     {
+      "name": "home_away",
+      "description": "Home away",
+      "type": "string"
+     },
+     {
+      "name": "result",
+      "description": "Result",
+      "type": "string"
+     },
+     {
+      "name": "runs_scored",
+      "description": "Runs scored",
+      "type": "integer"
+     },
+     {
+      "name": "runs_allowed",
+      "description": "Runs allowed",
+      "type": "integer"
+     },
+     {
+      "name": "innings",
+      "description": "Innings",
+      "type": "integer"
+     },
+     {
+      "name": "hits",
+      "description": "Hits",
+      "type": "integer"
+     },
+     {
+      "name": "errors",
+      "description": "Errors",
+      "type": "integer"
+     },
+     {
+      "name": "left_on_base",
+      "description": "Left on base",
+      "type": "integer"
+     },
+     {
+      "name": "wins_to_date",
+      "description": "Wins to date",
+      "type": "integer"
+     },
+     {
+      "name": "losses_to_date",
+      "description": "Losses to date",
+      "type": "integer"
+     },
+     {
+      "name": "starter_id",
+      "description": "Starter identifier",
+      "type": "integer"
+     },
+     {
+      "name": "starter",
+      "description": "Starter",
+      "type": "string"
+     },
+     {
+      "name": "pa",
+      "description": "Points against",
+      "type": "integer"
+     },
+     {
+      "name": "hr",
+      "description": "Hr",
+      "type": "integer"
+     },
+     {
+      "name": "bb",
+      "description": "Bb",
+      "type": "integer"
+     },
+     {
+      "name": "so",
+      "description": "So",
+      "type": "integer"
+     },
+     {
+      "name": "woba",
+      "description": "WOBA (weighted on-base average)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "pregame_win_prob",
+      "description": "Pregame win probability",
+      "type": "number"
+     },
+     {
+      "name": "days_since_last_game",
+      "description": "Days since last game",
+      "type": "integer"
+     },
+     {
+      "name": "miles_travelled",
+      "description": "Miles travelled",
+      "type": "integer"
+     },
+     {
+      "name": "day_night",
+      "description": "Day night",
+      "type": "string"
+     },
+     {
+      "name": "venue_id",
+      "description": "Venue identifier",
+      "type": "integer"
+     },
+     {
+      "name": "duration_min",
+      "description": "Duration minutes",
+      "type": "integer"
+     },
+     {
+      "name": "url",
+      "description": "Page with more detail on the source site",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "standings-history",
+   "path": "data/standings-history.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Standings day by day through the regular season, one row per club for every date on which a game was played: wins, losses, winning percentage, runs scored and allowed, games behind the division leader and division rank at the end of that day.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "league",
+      "description": "League",
+      "type": "string"
+     },
+     {
+      "name": "division",
+      "description": "Division",
+      "type": "string"
+     },
+     {
+      "name": "w",
+      "description": "Wins",
+      "type": "integer"
+     },
+     {
+      "name": "l",
+      "description": "Losses",
+      "type": "integer"
+     },
+     {
+      "name": "pct",
+      "description": "Percentage",
+      "type": "number"
+     },
+     {
+      "name": "runs_scored",
+      "description": "Runs scored",
+      "type": "integer"
+     },
+     {
+      "name": "runs_allowed",
+      "description": "Runs allowed",
+      "type": "integer"
+     },
+     {
+      "name": "run_diff",
+      "description": "Run diff",
+      "type": "integer"
+     },
+     {
+      "name": "games_behind",
+      "description": "Games behind",
+      "type": "number"
+     },
+     {
+      "name": "division_rank",
+      "description": "Division rank",
+      "type": "integer"
+     },
+     {
+      "name": "games_that_day",
+      "description": "Games that day",
+      "type": "integer"
+     }
+    ]
+   }
+  },
+  {
+   "name": "head-to-head",
+   "path": "data/head-to-head.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Head-to-head regular-season records, one row per club and opponent: games, wins and losses overall, at home and away, one-run games, runs scored and allowed.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "opponent",
+      "description": "Opponent",
+      "type": "string"
+     },
+     {
+      "name": "g",
+      "description": "Games",
+      "type": "integer"
+     },
+     {
+      "name": "w",
+      "description": "Wins",
+      "type": "integer"
+     },
+     {
+      "name": "l",
+      "description": "Losses",
+      "type": "integer"
+     },
+     {
+      "name": "home_w",
+      "description": "Home wins",
+      "type": "integer"
+     },
+     {
+      "name": "home_l",
+      "description": "Home losses",
+      "type": "integer"
+     },
+     {
+      "name": "away_w",
+      "description": "Away wins",
+      "type": "integer"
+     },
+     {
+      "name": "away_l",
+      "description": "Away losses",
+      "type": "integer"
+     },
+     {
+      "name": "one_run_w",
+      "description": "One run wins",
+      "type": "integer"
+     },
+     {
+      "name": "one_run_l",
+      "description": "One run losses",
+      "type": "integer"
+     },
+     {
+      "name": "runs_scored",
+      "description": "Runs scored",
+      "type": "integer"
+     },
+     {
+      "name": "runs_allowed",
+      "description": "Runs allowed",
+      "type": "integer"
+     }
+    ]
+   }
+  },
+  {
+   "name": "team-innings",
+   "path": "data/team-innings.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Scoring by inning in the regular season, one row per club and inning (1 to 9, and 10 for all extra innings together): innings batted, runs scored, runs allowed, runs per inning and the share of innings in which the club scored.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "inning",
+      "description": "Inning",
+      "type": "integer"
+     },
+     {
+      "name": "innings_batted",
+      "description": "Innings batted",
+      "type": "integer"
+     },
+     {
+      "name": "runs_scored",
+      "description": "Runs scored",
+      "type": "integer"
+     },
+     {
+      "name": "innings_pitched",
+      "description": "Innings pitched",
+      "type": "integer"
+     },
+     {
+      "name": "runs_allowed",
+      "description": "Runs allowed",
+      "type": "integer"
+     },
+     {
+      "name": "runs_scored_per_inning",
+      "description": "Runs scored per inning",
+      "type": "number"
+     },
+     {
+      "name": "runs_allowed_per_inning",
+      "description": "Runs allowed per inning",
+      "type": "number"
+     },
+     {
+      "name": "scored_pct",
+      "description": "Scored percentage",
+      "type": "number"
+     },
+     {
+      "name": "allowed_pct",
+      "description": "Allowed percentage",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "postseason-series",
+   "path": "data/postseason-series.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Postseason series results, one row per series (Wild Card, Division Series, League Championship Series, World Series) for every postseason in our database: winner, loser, games won by each, runs, the club with home field, first and last date.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "round",
+      "description": "Round",
+      "type": "string"
+     },
+     {
+      "name": "series",
+      "description": "Series",
+      "type": "string"
+     },
+     {
+      "name": "winner",
+      "description": "Winner",
+      "type": "string"
+     },
+     {
+      "name": "loser",
+      "description": "Loser",
+      "type": "string"
+     },
+     {
+      "name": "winner_wins",
+      "description": "Winner wins",
+      "type": "integer"
+     },
+     {
+      "name": "loser_wins",
+      "description": "Loser wins",
+      "type": "integer"
+     },
+     {
+      "name": "games",
+      "description": "Games",
+      "type": "integer"
+     },
+     {
+      "name": "best_of",
+      "description": "Best of",
+      "type": "integer"
+     },
+     {
+      "name": "winner_runs",
+      "description": "Winner runs",
+      "type": "integer"
+     },
+     {
+      "name": "loser_runs",
+      "description": "Loser runs",
+      "type": "integer"
+     },
+     {
+      "name": "home_field",
+      "description": "Home field",
+      "type": "string"
+     },
+     {
+      "name": "start_date",
+      "description": "Start date",
+      "type": "string"
+     },
+     {
+      "name": "end_date",
+      "description": "End date",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "game-excitement",
+   "path": "data/game-excitement.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Win-probability summary of every finished game (regular season and postseason), one row per game, from our win expectancy model: excitement index (total win probability moved), biggest single swing, average and peak leverage, go-ahead plays, the largest deficit the winner overcame, the winner's lowest win probability and a walk-off flag.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "game_pk",
+      "description": "Game pk",
+      "type": "integer"
+     },
+     {
+      "name": "game_type",
+      "description": "Game type",
+      "type": "string"
+     },
+     {
+      "name": "away",
+      "description": "Away team",
+      "type": "string"
+     },
+     {
+      "name": "home",
+      "description": "Home team",
+      "type": "string"
+     },
+     {
+      "name": "away_score",
+      "description": "Away score",
+      "type": "integer"
+     },
+     {
+      "name": "home_score",
+      "description": "Home score",
+      "type": "integer"
+     },
+     {
+      "name": "innings",
+      "description": "Innings",
+      "type": "integer"
+     },
+     {
+      "name": "excitement_index",
+      "description": "Excitement index",
+      "type": "number"
+     },
+     {
+      "name": "biggest_swing",
+      "description": "Biggest swing",
+      "type": "number"
+     },
+     {
+      "name": "avg_leverage",
+      "description": "Average leverage",
+      "type": "number"
+     },
+     {
+      "name": "peak_leverage",
+      "description": "Peak leverage",
+      "type": "number"
+     },
+     {
+      "name": "go_ahead_plays",
+      "description": "Go ahead plays",
+      "type": "integer"
+     },
+     {
+      "name": "winner_largest_deficit",
+      "description": "Winner largest deficit",
+      "type": "integer"
+     },
+     {
+      "name": "winner_lowest_win_prob",
+      "description": "Winner lowest win probability",
+      "type": "number"
+     },
+     {
+      "name": "walk_off",
+      "description": "Walk off",
+      "type": "boolean"
+     },
+     {
+      "name": "url",
+      "description": "Page with more detail on the source site",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "batter-game-logs",
+   "path": "data/batter-game-logs.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Batter game logs for the current season (regular season and postseason), one row per player per game with a plate appearance or a baserunning event: box score line plus batted balls, average exit velocity, xwOBA, run expectancy added (RE24) and win probability added (WPA) in that game.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "game_pk",
+      "description": "Game pk",
+      "type": "integer"
+     },
+     {
+      "name": "game_type",
+      "description": "Game type",
+      "type": "string"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "opponent",
+      "description": "Opponent",
+      "type": "string"
+     },
+     {
+      "name": "home_away",
+      "description": "Home away",
+      "type": "string"
+     },
+     {
+      "name": "lineup_slot",
+      "description": "Lineup slot",
+      "type": "integer"
+     },
+     {
+      "name": "position",
+      "description": "Playing position",
+      "type": "string"
+     },
+     {
+      "name": "starter",
+      "description": "Starter",
+      "type": "boolean"
+     },
+     {
+      "name": "pa",
+      "description": "Points against",
+      "type": "integer"
+     },
+     {
+      "name": "ab",
+      "description": "Ab",
+      "type": "integer"
+     },
+     {
+      "name": "r",
+      "description": "Round",
+      "type": "integer"
+     },
+     {
+      "name": "h",
+      "description": "H",
+      "type": "integer"
+     },
+     {
+      "name": "d2",
+      "description": "Draws 2",
+      "type": "integer"
+     },
+     {
+      "name": "d3",
+      "description": "Draws 3",
+      "type": "integer"
+     },
+     {
+      "name": "hr",
+      "description": "Hr",
+      "type": "integer"
+     },
+     {
+      "name": "rbi",
+      "description": "Rbi",
+      "type": "integer"
+     },
+     {
+      "name": "bb",
+      "description": "Bb",
+      "type": "integer"
+     },
+     {
+      "name": "ibb",
+      "description": "Ibb",
+      "type": "integer"
+     },
+     {
+      "name": "so",
+      "description": "So",
+      "type": "integer"
+     },
+     {
+      "name": "hbp",
+      "description": "Hbp",
+      "type": "integer"
+     },
+     {
+      "name": "sb",
+      "description": "Sb",
+      "type": "integer"
+     },
+     {
+      "name": "sf",
+      "description": "Sf",
+      "type": "integer"
+     },
+     {
+      "name": "sh",
+      "description": "Sh",
+      "type": "integer"
+     },
+     {
+      "name": "gidp",
+      "description": "Gidp",
+      "type": "integer"
+     },
+     {
+      "name": "tb",
+      "description": "Tb",
+      "type": "integer"
+     },
+     {
+      "name": "batted_balls",
+      "description": "Batted balls",
+      "type": "integer"
+     },
+     {
+      "name": "exit_velo",
+      "description": "Exit velocity (mph)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "re24",
+      "description": "Run expectancy added (RE24)",
+      "type": "number"
+     },
+     {
+      "name": "wpa",
+      "description": "Win probability added",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pitcher-game-logs",
+   "path": "data/pitcher-game-logs.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Pitcher game logs for the current season (regular season and postseason), one row per pitcher per appearance: role, innings, hits, runs, walks, strikeouts, pitches, decision, game score, swinging and called strikes, CSW %, fastball velocity, xwOBA allowed, RE24 and WPA in that game.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "game_pk",
+      "description": "Game pk",
+      "type": "integer"
+     },
+     {
+      "name": "game_type",
+      "description": "Game type",
+      "type": "string"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "opponent",
+      "description": "Opponent",
+      "type": "string"
+     },
+     {
+      "name": "home_away",
+      "description": "Home away",
+      "type": "string"
+     },
+     {
+      "name": "role",
+      "description": "Role",
+      "type": "string"
+     },
+     {
+      "name": "appearance_order",
+      "description": "Appearance order",
+      "type": "integer"
+     },
+     {
+      "name": "ip",
+      "description": "Ip",
+      "type": "string"
+     },
+     {
+      "name": "outs",
+      "description": "Outs",
+      "type": "integer"
+     },
+     {
+      "name": "bf",
+      "description": "Bf",
+      "type": "integer"
+     },
+     {
+      "name": "h",
+      "description": "H",
+      "type": "integer"
+     },
+     {
+      "name": "r",
+      "description": "Round",
+      "type": "integer"
+     },
+     {
+      "name": "er",
+      "description": "Er",
+      "type": "integer"
+     },
+     {
+      "name": "bb",
+      "description": "Bb",
+      "type": "integer"
+     },
+     {
+      "name": "ibb",
+      "description": "Ibb",
+      "type": "integer"
+     },
+     {
+      "name": "so",
+      "description": "So",
+      "type": "integer"
+     },
+     {
+      "name": "hr",
+      "description": "Hr",
+      "type": "integer"
+     },
+     {
+      "name": "hbp",
+      "description": "Hbp",
+      "type": "integer"
+     },
+     {
+      "name": "pitches",
+      "description": "Pitches",
+      "type": "integer"
+     },
+     {
+      "name": "strikes",
+      "description": "Strikes",
+      "type": "integer"
+     },
+     {
+      "name": "ground_balls",
+      "description": "Ground balls",
+      "type": "integer"
+     },
+     {
+      "name": "fly_balls",
+      "description": "Fly balls",
+      "type": "integer"
+     },
+     {
+      "name": "decision",
+      "description": "Decision",
+      "type": "string"
+     },
+     {
+      "name": "blown_save",
+      "description": "Blown save",
+      "type": "boolean"
+     },
+     {
+      "name": "game_score",
+      "description": "Game score",
+      "type": "integer"
+     },
+     {
+      "name": "swinging_strikes",
+      "description": "Swinging strikes",
+      "type": "integer"
+     },
+     {
+      "name": "called_strikes",
+      "description": "Called strikes",
+      "type": "integer"
+     },
+     {
+      "name": "csw_pct",
+      "description": "Called strikes plus whiffs percentage",
+      "type": "number"
+     },
+     {
+      "name": "fastball_velo",
+      "description": "Fastball velocity (mph)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "re24",
+      "description": "Run expectancy added (RE24)",
+      "type": "number"
+     },
+     {
+      "name": "wpa",
+      "description": "Win probability added",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "hitting-streaks",
+   "path": "data/hitting-streaks.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Hitting streaks of 10 or more games in the regular season, one row per streak: player, club, first and last date, games, at-bats, hits, home runs and batting average during the streak (games without an official at-bat or sacrifice fly do not break a streak).",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "games",
+      "description": "Games",
+      "type": "integer"
+     },
+     {
+      "name": "start_date",
+      "description": "Start date",
+      "type": "string"
+     },
+     {
+      "name": "end_date",
+      "description": "End date",
+      "type": "string"
+     },
+     {
+      "name": "ab",
+      "description": "Ab",
+      "type": "integer"
+     },
+     {
+      "name": "h",
+      "description": "H",
+      "type": "integer"
+     },
+     {
+      "name": "hr",
+      "description": "Hr",
+      "type": "integer"
+     },
+     {
+      "name": "avg",
+      "description": "Average",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "batting-splits",
+   "path": "data/batting-splits.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Batter splits for the regular season, one row per player and split with 10+ plate appearances: versus left- and right-handed pitchers, home and away, bases empty and runners on, runners in scoring position, leverage (high 1.5+, low under 0.7) and calendar month, with AVG, OBP, SLG, K %, BB %, wOBA, xwOBA, RE24 and WPA.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "split_type",
+      "description": "Split type",
+      "type": "string"
+     },
+     {
+      "name": "split",
+      "description": "Split",
+      "type": "string"
+     },
+     {
+      "name": "pa",
+      "description": "Points against",
+      "type": "integer"
+     },
+     {
+      "name": "ab",
+      "description": "Ab",
+      "type": "integer"
+     },
+     {
+      "name": "h",
+      "description": "H",
+      "type": "integer"
+     },
+     {
+      "name": "d2",
+      "description": "Draws 2",
+      "type": "integer"
+     },
+     {
+      "name": "d3",
+      "description": "Draws 3",
+      "type": "integer"
+     },
+     {
+      "name": "hr",
+      "description": "Hr",
+      "type": "integer"
+     },
+     {
+      "name": "bb",
+      "description": "Bb",
+      "type": "integer"
+     },
+     {
+      "name": "so",
+      "description": "So",
+      "type": "integer"
+     },
+     {
+      "name": "hbp",
+      "description": "Hbp",
+      "type": "integer"
+     },
+     {
+      "name": "avg",
+      "description": "Average",
+      "type": "number"
+     },
+     {
+      "name": "obp",
+      "description": "On-base percentage",
+      "type": "number"
+     },
+     {
+      "name": "slg",
+      "description": "Slugging percentage",
+      "type": "number"
+     },
+     {
+      "name": "k_pct",
+      "description": "K value percentage",
+      "type": "number"
+     },
+     {
+      "name": "bb_pct",
+      "description": "Bb percentage",
+      "type": "number"
+     },
+     {
+      "name": "woba",
+      "description": "WOBA (weighted on-base average)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "re24",
+      "description": "Run expectancy added (RE24)",
+      "type": "number"
+     },
+     {
+      "name": "wpa",
+      "description": "Win probability added",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pitching-splits",
+   "path": "data/pitching-splits.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Pitcher splits for the regular season, one row per pitcher and split with 10+ batters faced: versus left- and right-handed batters, home and away, bases empty and runners on, runners in scoring position, leverage and calendar month, with opponents' AVG, OBP, SLG, K %, BB %, wOBA and xwOBA allowed, RE24 and WPA.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "split_type",
+      "description": "Split type",
+      "type": "string"
+     },
+     {
+      "name": "split",
+      "description": "Split",
+      "type": "string"
+     },
+     {
+      "name": "bf",
+      "description": "Bf",
+      "type": "integer"
+     },
+     {
+      "name": "ab",
+      "description": "Ab",
+      "type": "integer"
+     },
+     {
+      "name": "h",
+      "description": "H",
+      "type": "integer"
+     },
+     {
+      "name": "d2",
+      "description": "Draws 2",
+      "type": "integer"
+     },
+     {
+      "name": "d3",
+      "description": "Draws 3",
+      "type": "integer"
+     },
+     {
+      "name": "hr",
+      "description": "Hr",
+      "type": "integer"
+     },
+     {
+      "name": "bb",
+      "description": "Bb",
+      "type": "integer"
+     },
+     {
+      "name": "so",
+      "description": "So",
+      "type": "integer"
+     },
+     {
+      "name": "hbp",
+      "description": "Hbp",
+      "type": "integer"
+     },
+     {
+      "name": "avg",
+      "description": "Average",
+      "type": "number"
+     },
+     {
+      "name": "obp",
+      "description": "On-base percentage",
+      "type": "number"
+     },
+     {
+      "name": "slg",
+      "description": "Slugging percentage",
+      "type": "number"
+     },
+     {
+      "name": "k_pct",
+      "description": "K value percentage",
+      "type": "number"
+     },
+     {
+      "name": "bb_pct",
+      "description": "Bb percentage",
+      "type": "number"
+     },
+     {
+      "name": "woba",
+      "description": "WOBA (weighted on-base average)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "re24",
+      "description": "Run expectancy added (RE24)",
+      "type": "number"
+     },
+     {
+      "name": "wpa",
+      "description": "Win probability added",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "team-splits",
+   "path": "data/team-splits.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Team splits for the regular season, one row per club, side (batting or pitching) and split: versus pitcher or batter hand, home and away, bases empty and runners on, runners in scoring position, leverage and calendar month, with AVG, OBP, SLG, K %, BB %, wOBA and xwOBA.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "side",
+      "description": "Side",
+      "type": "string"
+     },
+     {
+      "name": "split_type",
+      "description": "Split type",
+      "type": "string"
+     },
+     {
+      "name": "split",
+      "description": "Split",
+      "type": "string"
+     },
+     {
+      "name": "pa",
+      "description": "Points against",
+      "type": "integer"
+     },
+     {
+      "name": "ab",
+      "description": "Ab",
+      "type": "integer"
+     },
+     {
+      "name": "h",
+      "description": "H",
+      "type": "integer"
+     },
+     {
+      "name": "d2",
+      "description": "Draws 2",
+      "type": "integer"
+     },
+     {
+      "name": "d3",
+      "description": "Draws 3",
+      "type": "integer"
+     },
+     {
+      "name": "hr",
+      "description": "Hr",
+      "type": "integer"
+     },
+     {
+      "name": "bb",
+      "description": "Bb",
+      "type": "integer"
+     },
+     {
+      "name": "so",
+      "description": "So",
+      "type": "integer"
+     },
+     {
+      "name": "hbp",
+      "description": "Hbp",
+      "type": "integer"
+     },
+     {
+      "name": "avg",
+      "description": "Average",
+      "type": "number"
+     },
+     {
+      "name": "obp",
+      "description": "On-base percentage",
+      "type": "number"
+     },
+     {
+      "name": "slg",
+      "description": "Slugging percentage",
+      "type": "number"
+     },
+     {
+      "name": "k_pct",
+      "description": "K value percentage",
+      "type": "number"
+     },
+     {
+      "name": "bb_pct",
+      "description": "Bb percentage",
+      "type": "number"
+     },
+     {
+      "name": "woba",
+      "description": "WOBA (weighted on-base average)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lineup-slots",
+   "path": "data/lineup-slots.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Production by batting-order slot in the regular season, one row per club and lineup slot (1 to 9): plate appearances, hits, home runs, AVG, OBP, SLG, K %, BB %, wOBA, xwOBA and RE24 from the hitters who batted in that slot.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "lineup_slot",
+      "description": "Lineup slot",
+      "type": "integer"
+     },
+     {
+      "name": "pa",
+      "description": "Points against",
+      "type": "integer"
+     },
+     {
+      "name": "ab",
+      "description": "Ab",
+      "type": "integer"
+     },
+     {
+      "name": "h",
+      "description": "H",
+      "type": "integer"
+     },
+     {
+      "name": "d2",
+      "description": "Draws 2",
+      "type": "integer"
+     },
+     {
+      "name": "d3",
+      "description": "Draws 3",
+      "type": "integer"
+     },
+     {
+      "name": "hr",
+      "description": "Hr",
+      "type": "integer"
+     },
+     {
+      "name": "bb",
+      "description": "Bb",
+      "type": "integer"
+     },
+     {
+      "name": "so",
+      "description": "So",
+      "type": "integer"
+     },
+     {
+      "name": "hbp",
+      "description": "Hbp",
+      "type": "integer"
+     },
+     {
+      "name": "avg",
+      "description": "Average",
+      "type": "number"
+     },
+     {
+      "name": "obp",
+      "description": "On-base percentage",
+      "type": "number"
+     },
+     {
+      "name": "slg",
+      "description": "Slugging percentage",
+      "type": "number"
+     },
+     {
+      "name": "k_pct",
+      "description": "K value percentage",
+      "type": "number"
+     },
+     {
+      "name": "bb_pct",
+      "description": "Bb percentage",
+      "type": "number"
+     },
+     {
+      "name": "woba",
+      "description": "WOBA (weighted on-base average)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "re24",
+      "description": "Run expectancy added (RE24)",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "times-through-order",
+   "path": "data/times-through-order.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Starting pitchers by time through the batting order in the regular season, one row per starter and pass (1 first time, 2 second, 3 third time or later) with 20+ batters faced: opponents' AVG, OBP, SLG, K %, BB %, wOBA and xwOBA.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "times_through_order",
+      "description": "Times through order",
+      "type": "integer"
+     },
+     {
+      "name": "bf",
+      "description": "Bf",
+      "type": "integer"
+     },
+     {
+      "name": "ab",
+      "description": "Ab",
+      "type": "integer"
+     },
+     {
+      "name": "h",
+      "description": "H",
+      "type": "integer"
+     },
+     {
+      "name": "d2",
+      "description": "Draws 2",
+      "type": "integer"
+     },
+     {
+      "name": "d3",
+      "description": "Draws 3",
+      "type": "integer"
+     },
+     {
+      "name": "hr",
+      "description": "Hr",
+      "type": "integer"
+     },
+     {
+      "name": "bb",
+      "description": "Bb",
+      "type": "integer"
+     },
+     {
+      "name": "so",
+      "description": "So",
+      "type": "integer"
+     },
+     {
+      "name": "hbp",
+      "description": "Hbp",
+      "type": "integer"
+     },
+     {
+      "name": "avg",
+      "description": "Average",
+      "type": "number"
+     },
+     {
+      "name": "obp",
+      "description": "On-base percentage",
+      "type": "number"
+     },
+     {
+      "name": "slg",
+      "description": "Slugging percentage",
+      "type": "number"
+     },
+     {
+      "name": "k_pct",
+      "description": "K value percentage",
+      "type": "number"
+     },
+     {
+      "name": "bb_pct",
+      "description": "Bb percentage",
+      "type": "number"
+     },
+     {
+      "name": "woba",
+      "description": "WOBA (weighted on-base average)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "batted-ball-batters",
+   "path": "data/batted-ball-batters.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Batted-ball profile of every batter with 25+ batted balls in the regular season: exit velocity, launch angle, hard-hit, barrel and sweet-spot rates, ground-ball, line-drive, fly-ball and pop-up shares, pull rate, fly-ball distance, wOBA and xwOBA on contact, home runs per fly ball.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "batted_balls",
+      "description": "Batted balls",
+      "type": "integer"
+     },
+     {
+      "name": "exit_velo",
+      "description": "Exit velocity (mph)",
+      "type": "number"
+     },
+     {
+      "name": "max_exit_velo",
+      "description": "Max exit velocity (mph)",
+      "type": "number"
+     },
+     {
+      "name": "hard_hit_pct",
+      "description": "Hard hit percentage",
+      "type": "number"
+     },
+     {
+      "name": "barrel_pct",
+      "description": "Barrel percentage",
+      "type": "number"
+     },
+     {
+      "name": "launch_angle",
+      "description": "Launch angle",
+      "type": "number"
+     },
+     {
+      "name": "sweet_spot_pct",
+      "description": "Sweet spot percentage",
+      "type": "number"
+     },
+     {
+      "name": "gb_pct",
+      "description": "Gb percentage",
+      "type": "number"
+     },
+     {
+      "name": "ld_pct",
+      "description": "Ld percentage",
+      "type": "number"
+     },
+     {
+      "name": "fb_pct",
+      "description": "Fb percentage",
+      "type": "number"
+     },
+     {
+      "name": "popup_pct",
+      "description": "Popup percentage",
+      "type": "number"
+     },
+     {
+      "name": "pull_pct",
+      "description": "Pull percentage",
+      "type": "number"
+     },
+     {
+      "name": "fly_ball_distance",
+      "description": "Fly ball distance",
+      "type": "integer"
+     },
+     {
+      "name": "max_distance",
+      "description": "Max distance",
+      "type": "integer"
+     },
+     {
+      "name": "woba_on_contact",
+      "description": "WOBA (weighted on-base average) on contact",
+      "type": "number"
+     },
+     {
+      "name": "xwoba_on_contact",
+      "description": "Expected wOBA on contact",
+      "type": "number"
+     },
+     {
+      "name": "hr_per_fly_ball",
+      "description": "Hr per fly ball",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "batted-ball-pitchers",
+   "path": "data/batted-ball-pitchers.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Batted-ball profile allowed by every pitcher with 25+ batted balls in the regular season: exit velocity, launch angle, hard-hit, barrel and sweet-spot rates allowed, ground-ball, line-drive, fly-ball and pop-up shares, fly-ball distance, wOBA and xwOBA on contact, home runs per fly ball.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "batted_balls",
+      "description": "Batted balls",
+      "type": "integer"
+     },
+     {
+      "name": "exit_velo",
+      "description": "Exit velocity (mph)",
+      "type": "number"
+     },
+     {
+      "name": "hard_hit_pct",
+      "description": "Hard hit percentage",
+      "type": "number"
+     },
+     {
+      "name": "barrel_pct",
+      "description": "Barrel percentage",
+      "type": "number"
+     },
+     {
+      "name": "launch_angle",
+      "description": "Launch angle",
+      "type": "number"
+     },
+     {
+      "name": "sweet_spot_pct",
+      "description": "Sweet spot percentage",
+      "type": "number"
+     },
+     {
+      "name": "gb_pct",
+      "description": "Gb percentage",
+      "type": "number"
+     },
+     {
+      "name": "ld_pct",
+      "description": "Ld percentage",
+      "type": "number"
+     },
+     {
+      "name": "fb_pct",
+      "description": "Fb percentage",
+      "type": "number"
+     },
+     {
+      "name": "popup_pct",
+      "description": "Popup percentage",
+      "type": "number"
+     },
+     {
+      "name": "fly_ball_distance",
+      "description": "Fly ball distance",
+      "type": "integer"
+     },
+     {
+      "name": "max_distance",
+      "description": "Max distance",
+      "type": "integer"
+     },
+     {
+      "name": "woba_on_contact",
+      "description": "WOBA (weighted on-base average) on contact",
+      "type": "number"
+     },
+     {
+      "name": "xwoba_on_contact",
+      "description": "Expected wOBA on contact",
+      "type": "number"
+     },
+     {
+      "name": "hr_per_fly_ball",
+      "description": "Hr per fly ball",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "plate-discipline-batters",
+   "path": "data/plate-discipline-batters.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Plate discipline of every batter who saw 100+ pitches in the regular season: zone rate, swing rate in and out of the zone (chase), contact rates, whiff rate, swinging-strike and called-strike rates, CSW %, first-pitch swing and first-pitch strike rates, pitches per plate appearance.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "pitches",
+      "description": "Pitches",
+      "type": "integer"
+     },
+     {
+      "name": "zone_pct",
+      "description": "Zone percentage",
+      "type": "number"
+     },
+     {
+      "name": "swing_pct",
+      "description": "Swing percentage",
+      "type": "number"
+     },
+     {
+      "name": "zone_swing_pct",
+      "description": "Zone swing percentage",
+      "type": "number"
+     },
+     {
+      "name": "chase_pct",
+      "description": "Chase percentage",
+      "type": "number"
+     },
+     {
+      "name": "contact_pct",
+      "description": "Contact percentage",
+      "type": "number"
+     },
+     {
+      "name": "zone_contact_pct",
+      "description": "Zone contact percentage",
+      "type": "number"
+     },
+     {
+      "name": "chase_contact_pct",
+      "description": "Chase contact percentage",
+      "type": "number"
+     },
+     {
+      "name": "whiff_pct",
+      "description": "Whiff percentage",
+      "type": "number"
+     },
+     {
+      "name": "swinging_strike_pct",
+      "description": "Swinging strike percentage",
+      "type": "number"
+     },
+     {
+      "name": "called_strike_pct",
+      "description": "Called strike percentage",
+      "type": "number"
+     },
+     {
+      "name": "csw_pct",
+      "description": "Called strikes plus whiffs percentage",
+      "type": "number"
+     },
+     {
+      "name": "first_pitch_swing_pct",
+      "description": "First pitch swing percentage",
+      "type": "number"
+     },
+     {
+      "name": "first_pitch_strike_pct",
+      "description": "First pitch strike percentage",
+      "type": "number"
+     },
+     {
+      "name": "pitches_per_pa",
+      "description": "Pitches per points against",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "plate-discipline-pitchers",
+   "path": "data/plate-discipline-pitchers.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Plate discipline induced by every pitcher who threw 100+ pitches in the regular season: zone rate, swing rate in and out of the zone (chase), contact rates, whiff rate, swinging-strike and called-strike rates, CSW %, first-pitch strike rate, pitches per batter faced.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "pitches",
+      "description": "Pitches",
+      "type": "integer"
+     },
+     {
+      "name": "zone_pct",
+      "description": "Zone percentage",
+      "type": "number"
+     },
+     {
+      "name": "swing_pct",
+      "description": "Swing percentage",
+      "type": "number"
+     },
+     {
+      "name": "zone_swing_pct",
+      "description": "Zone swing percentage",
+      "type": "number"
+     },
+     {
+      "name": "chase_pct",
+      "description": "Chase percentage",
+      "type": "number"
+     },
+     {
+      "name": "contact_pct",
+      "description": "Contact percentage",
+      "type": "number"
+     },
+     {
+      "name": "zone_contact_pct",
+      "description": "Zone contact percentage",
+      "type": "number"
+     },
+     {
+      "name": "chase_contact_pct",
+      "description": "Chase contact percentage",
+      "type": "number"
+     },
+     {
+      "name": "whiff_pct",
+      "description": "Whiff percentage",
+      "type": "number"
+     },
+     {
+      "name": "swinging_strike_pct",
+      "description": "Swinging strike percentage",
+      "type": "number"
+     },
+     {
+      "name": "called_strike_pct",
+      "description": "Called strike percentage",
+      "type": "number"
+     },
+     {
+      "name": "csw_pct",
+      "description": "Called strikes plus whiffs percentage",
+      "type": "number"
+     },
+     {
+      "name": "first_pitch_swing_pct",
+      "description": "First pitch swing percentage",
+      "type": "number"
+     },
+     {
+      "name": "first_pitch_strike_pct",
+      "description": "First pitch strike percentage",
+      "type": "number"
+     },
+     {
+      "name": "pitches_per_pa",
+      "description": "Pitches per points against",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pitch-types",
+   "path": "data/pitch-types.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "League averages by pitch type and pitcher hand in the regular season (200+ pitches): pitchers throwing it, usage, velocity, spin, induced vertical break, horizontal break, extension, zone, swing, whiff, chase and CSW rates, exit velocity and xwOBA on contact.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "pitch",
+      "description": "Pitch",
+      "type": "string"
+     },
+     {
+      "name": "pitch_name",
+      "description": "Pitch name",
+      "type": "string"
+     },
+     {
+      "name": "pitcher_hand",
+      "description": "Pitcher hand",
+      "type": "string"
+     },
+     {
+      "name": "pitches",
+      "description": "Pitches",
+      "type": "integer"
+     },
+     {
+      "name": "pitchers",
+      "description": "Pitchers",
+      "type": "integer"
+     },
+     {
+      "name": "usage",
+      "description": "Usage",
+      "type": "number"
+     },
+     {
+      "name": "velo",
+      "description": "Velocity (mph)",
+      "type": "number"
+     },
+     {
+      "name": "spin",
+      "description": "Spin",
+      "type": "integer"
+     },
+     {
+      "name": "ivb",
+      "description": "Induced vertical break (inches)",
+      "type": "number"
+     },
+     {
+      "name": "hb",
+      "description": "Horizontal break (inches)",
+      "type": "number"
+     },
+     {
+      "name": "extension",
+      "description": "Extension",
+      "type": "number"
+     },
+     {
+      "name": "zone_pct",
+      "description": "Zone percentage",
+      "type": "number"
+     },
+     {
+      "name": "swing_pct",
+      "description": "Swing percentage",
+      "type": "number"
+     },
+     {
+      "name": "whiff_pct",
+      "description": "Whiff percentage",
+      "type": "number"
+     },
+     {
+      "name": "chase_pct",
+      "description": "Chase percentage",
+      "type": "number"
+     },
+     {
+      "name": "csw_pct",
+      "description": "Called strikes plus whiffs percentage",
+      "type": "number"
+     },
+     {
+      "name": "in_play",
+      "description": "In play",
+      "type": "integer"
+     },
+     {
+      "name": "exit_velo",
+      "description": "Exit velocity (mph)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba_on_contact",
+      "description": "Expected wOBA on contact",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "counts",
+   "path": "data/counts.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "League results by ball-strike count in the regular season, one row per count (0-0 to 3-2): pitches thrown, zone, swing, whiff and chase rates, fastball share, then how plate appearances that reached the count ended (AVG, OBP, SLG, K %, BB %, wOBA) and our run value of the count.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "count",
+      "description": "Count",
+      "type": "string"
+     },
+     {
+      "name": "balls",
+      "description": "Balls",
+      "type": "integer"
+     },
+     {
+      "name": "strikes",
+      "description": "Strikes",
+      "type": "integer"
+     },
+     {
+      "name": "pitches",
+      "description": "Pitches",
+      "type": "integer"
+     },
+     {
+      "name": "zone_pct",
+      "description": "Zone percentage",
+      "type": "number"
+     },
+     {
+      "name": "swing_pct",
+      "description": "Swing percentage",
+      "type": "number"
+     },
+     {
+      "name": "whiff_pct",
+      "description": "Whiff percentage",
+      "type": "number"
+     },
+     {
+      "name": "chase_pct",
+      "description": "Chase percentage",
+      "type": "number"
+     },
+     {
+      "name": "fastball_pct",
+      "description": "Fastball percentage",
+      "type": "number"
+     },
+     {
+      "name": "pa_through_count",
+      "description": "Points against through count",
+      "type": "integer"
+     },
+     {
+      "name": "ab",
+      "description": "Ab",
+      "type": "integer"
+     },
+     {
+      "name": "h",
+      "description": "H",
+      "type": "integer"
+     },
+     {
+      "name": "d2",
+      "description": "Draws 2",
+      "type": "integer"
+     },
+     {
+      "name": "d3",
+      "description": "Draws 3",
+      "type": "integer"
+     },
+     {
+      "name": "hr",
+      "description": "Hr",
+      "type": "integer"
+     },
+     {
+      "name": "bb",
+      "description": "Bb",
+      "type": "integer"
+     },
+     {
+      "name": "so",
+      "description": "So",
+      "type": "integer"
+     },
+     {
+      "name": "hbp",
+      "description": "Hbp",
+      "type": "integer"
+     },
+     {
+      "name": "avg",
+      "description": "Average",
+      "type": "number"
+     },
+     {
+      "name": "obp",
+      "description": "On-base percentage",
+      "type": "number"
+     },
+     {
+      "name": "slg",
+      "description": "Slugging percentage",
+      "type": "number"
+     },
+     {
+      "name": "k_pct",
+      "description": "K value percentage",
+      "type": "number"
+     },
+     {
+      "name": "bb_pct",
+      "description": "Bb percentage",
+      "type": "number"
+     },
+     {
+      "name": "woba",
+      "description": "WOBA (weighted on-base average)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "count_run_value",
+      "description": "Count run value",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "zones",
+   "path": "data/zones.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "League results by pitch location zone and batter side in the regular season (zones 1 to 9 inside the strike zone, 11 to 14 the four areas outside it): pitches, share, swing and whiff rates, called-strike rate on takes, balls in play, exit velocity and xwOBA on contact.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "zone",
+      "description": "Zone",
+      "type": "integer"
+     },
+     {
+      "name": "batter_side",
+      "description": "Batter side",
+      "type": "string"
+     },
+     {
+      "name": "pitches",
+      "description": "Pitches",
+      "type": "integer"
+     },
+     {
+      "name": "share",
+      "description": "Share",
+      "type": "number"
+     },
+     {
+      "name": "swing_pct",
+      "description": "Swing percentage",
+      "type": "number"
+     },
+     {
+      "name": "whiff_pct",
+      "description": "Whiff percentage",
+      "type": "number"
+     },
+     {
+      "name": "called_strike_pct_on_takes",
+      "description": "Called strike percentage on takes",
+      "type": "number"
+     },
+     {
+      "name": "in_play",
+      "description": "In play",
+      "type": "integer"
+     },
+     {
+      "name": "exit_velo",
+      "description": "Exit velocity (mph)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba_on_contact",
+      "description": "Expected wOBA on contact",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leverage-index",
+   "path": "data/leverage-index.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Average leverage index by game situation in the regular season, from our win expectancy model: one row per inning (10 = extra innings), half and batting team's score margin (-4 or worse to +4 or better), with plate appearances, average leverage and average win probability swing.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "inning",
+      "description": "Inning",
+      "type": "integer"
+     },
+     {
+      "name": "half",
+      "description": "Half",
+      "type": "string"
+     },
+     {
+      "name": "batting_team_margin",
+      "description": "Batting team margin",
+      "type": "integer"
+     },
+     {
+      "name": "pa",
+      "description": "Points against",
+      "type": "integer"
+     },
+     {
+      "name": "avg_leverage",
+      "description": "Average leverage",
+      "type": "number"
+     },
+     {
+      "name": "avg_win_prob_swing",
+      "description": "Average win probability swing",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "league-daily",
+   "path": "data/league-daily.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "League environment day by day in the regular season, one row per date: games, runs and home runs per team game, AVG, OBP, SLG, K %, BB %, wOBA, xwOBA, average exit velocity, four-seam fastball velocity, whiff rate, game duration and attendance.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "games",
+      "description": "Games",
+      "type": "integer"
+     },
+     {
+      "name": "runs_per_team_game",
+      "description": "Runs per team game",
+      "type": "number"
+     },
+     {
+      "name": "hr_per_team_game",
+      "description": "Hr per team game",
+      "type": "number"
+     },
+     {
+      "name": "pa",
+      "description": "Points against",
+      "type": "integer"
+     },
+     {
+      "name": "ab",
+      "description": "Ab",
+      "type": "integer"
+     },
+     {
+      "name": "h",
+      "description": "H",
+      "type": "integer"
+     },
+     {
+      "name": "d2",
+      "description": "Draws 2",
+      "type": "integer"
+     },
+     {
+      "name": "d3",
+      "description": "Draws 3",
+      "type": "integer"
+     },
+     {
+      "name": "hr",
+      "description": "Hr",
+      "type": "integer"
+     },
+     {
+      "name": "bb",
+      "description": "Bb",
+      "type": "integer"
+     },
+     {
+      "name": "so",
+      "description": "So",
+      "type": "integer"
+     },
+     {
+      "name": "hbp",
+      "description": "Hbp",
+      "type": "integer"
+     },
+     {
+      "name": "avg",
+      "description": "Average",
+      "type": "number"
+     },
+     {
+      "name": "obp",
+      "description": "On-base percentage",
+      "type": "number"
+     },
+     {
+      "name": "slg",
+      "description": "Slugging percentage",
+      "type": "number"
+     },
+     {
+      "name": "k_pct",
+      "description": "K value percentage",
+      "type": "number"
+     },
+     {
+      "name": "bb_pct",
+      "description": "Bb percentage",
+      "type": "number"
+     },
+     {
+      "name": "woba",
+      "description": "WOBA (weighted on-base average)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "exit_velo",
+      "description": "Exit velocity (mph)",
+      "type": "number"
+     },
+     {
+      "name": "four_seam_velo",
+      "description": "Four seam velocity (mph)",
+      "type": "number"
+     },
+     {
+      "name": "whiff_pct",
+      "description": "Whiff percentage",
+      "type": "number"
+     },
+     {
+      "name": "avg_duration_min",
+      "description": "Average duration minutes",
+      "type": "integer"
+     },
+     {
+      "name": "avg_attendance",
+      "description": "Average attendance",
+      "type": "integer"
+     }
+    ]
+   }
+  },
+  {
+   "name": "biggest-plays",
+   "path": "data/biggest-plays.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "The 1,000 plate appearances that moved win probability the most this season (regular season and postseason), from our win expectancy model: date, inning, outs, base state, score, batter, pitcher, event, runs, win probability added, leverage index and the home team's win probability before and after.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "game_pk",
+      "description": "Game pk",
+      "type": "integer"
+     },
+     {
+      "name": "game_type",
+      "description": "Game type",
+      "type": "string"
+     },
+     {
+      "name": "inning",
+      "description": "Inning",
+      "type": "integer"
+     },
+     {
+      "name": "half",
+      "description": "Half",
+      "type": "string"
+     },
+     {
+      "name": "outs",
+      "description": "Outs",
+      "type": "integer"
+     },
+     {
+      "name": "bases",
+      "description": "Bases",
+      "type": "string"
+     },
+     {
+      "name": "batting_team",
+      "description": "Batting team",
+      "type": "string"
+     },
+     {
+      "name": "fielding_team",
+      "description": "Fielding team",
+      "type": "string"
+     },
+     {
+      "name": "batting_team_score",
+      "description": "Batting team score",
+      "type": "integer"
+     },
+     {
+      "name": "fielding_team_score",
+      "description": "Fielding team score",
+      "type": "integer"
+     },
+     {
+      "name": "batter_id",
+      "description": "Batter identifier",
+      "type": "integer"
+     },
+     {
+      "name": "batter",
+      "description": "Batter",
+      "type": "string"
+     },
+     {
+      "name": "pitcher_id",
+      "description": "Pitcher identifier",
+      "type": "integer"
+     },
+     {
+      "name": "pitcher",
+      "description": "Pitcher",
+      "type": "string"
+     },
+     {
+      "name": "event",
+      "description": "Event",
+      "type": "string"
+     },
+     {
+      "name": "runs",
+      "description": "Runs",
+      "type": "integer"
+     },
+     {
+      "name": "wpa",
+      "description": "Win probability added",
+      "type": "number"
+     },
+     {
+      "name": "leverage_index",
+      "description": "Leverage index",
+      "type": "number"
+     },
+     {
+      "name": "home_win_prob_before",
+      "description": "Home win probability before",
+      "type": "number"
+     },
+     {
+      "name": "home_win_prob_after",
+      "description": "Home win probability after",
+      "type": "number"
+     },
+     {
+      "name": "url",
+      "description": "Page with more detail on the source site",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "reliever-usage",
+   "path": "data/reliever-usage.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Bullpen usage and leverage in the regular season, one row per pitcher with 10+ relief appearances: games, innings, average leverage index when entering, high- and low-leverage entries, average entry inning, appearances with no day of rest, multi-inning outings, pitches per outing, saves, holds, blown saves, WPA, shutdowns and meltdowns.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "relief_games",
+      "description": "Relief games",
+      "type": "integer"
+     },
+     {
+      "name": "ip",
+      "description": "Ip",
+      "type": "string"
+     },
+     {
+      "name": "era",
+      "description": "ERA",
+      "type": "number"
+     },
+     {
+      "name": "avg_entry_leverage",
+      "description": "Average entry leverage",
+      "type": "number"
+     },
+     {
+      "name": "high_leverage_entries",
+      "description": "High leverage entries",
+      "type": "integer"
+     },
+     {
+      "name": "low_leverage_entries",
+      "description": "Low leverage entries",
+      "type": "integer"
+     },
+     {
+      "name": "avg_entry_inning",
+      "description": "Average entry inning",
+      "type": "number"
+     },
+     {
+      "name": "no_rest_appearances",
+      "description": "No rest appearances",
+      "type": "integer"
+     },
+     {
+      "name": "multi_inning_appearances",
+      "description": "Multi inning appearances",
+      "type": "integer"
+     },
+     {
+      "name": "pitches_per_appearance",
+      "description": "Pitches per appearance",
+      "type": "number"
+     },
+     {
+      "name": "saves",
+      "description": "Saves",
+      "type": "integer"
+     },
+     {
+      "name": "holds",
+      "description": "Holds",
+      "type": "integer"
+     },
+     {
+      "name": "blown_saves",
+      "description": "Blown saves",
+      "type": "integer"
+     },
+     {
+      "name": "wpa",
+      "description": "Win probability added",
+      "type": "number"
+     },
+     {
+      "name": "shutdowns",
+      "description": "Shutdowns",
+      "type": "integer"
+     },
+     {
+      "name": "meltdowns",
+      "description": "Meltdowns",
+      "type": "integer"
+     }
+    ]
+   }
+  },
+  {
+   "name": "team-pitching-staff",
+   "path": "data/team-pitching-staff.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Rotation versus bullpen for every club in the regular season, one row per club and role: pitchers used, appearances, innings, ERA, WHIP, K %, BB %, home runs per nine, opponents' wOBA and xwOBA, RE24 and WPA.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "role",
+      "description": "Role",
+      "type": "string"
+     },
+     {
+      "name": "pitchers",
+      "description": "Pitchers",
+      "type": "integer"
+     },
+     {
+      "name": "appearances",
+      "description": "Appearances",
+      "type": "integer"
+     },
+     {
+      "name": "ip",
+      "description": "Ip",
+      "type": "string"
+     },
+     {
+      "name": "outs",
+      "description": "Outs",
+      "type": "integer"
+     },
+     {
+      "name": "era",
+      "description": "ERA",
+      "type": "number"
+     },
+     {
+      "name": "whip",
+      "description": "WHIP",
+      "type": "number"
+     },
+     {
+      "name": "k_pct",
+      "description": "K value percentage",
+      "type": "number"
+     },
+     {
+      "name": "bb_pct",
+      "description": "Bb percentage",
+      "type": "number"
+     },
+     {
+      "name": "hr",
+      "description": "Hr",
+      "type": "integer"
+     },
+     {
+      "name": "hr_per_9",
+      "description": "Hr per 9",
+      "type": "number"
+     },
+     {
+      "name": "woba",
+      "description": "WOBA (weighted on-base average)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "re24",
+      "description": "Run expectancy added (RE24)",
+      "type": "number"
+     },
+     {
+      "name": "wpa",
+      "description": "Win probability added",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "starter-ratings",
+   "path": "data/starter-ratings.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Starting pitcher ratings used by our game predictions, one row per starter this season: starts, recency-weighted batters faced, xwOBA allowed, strikeout minus walk rate, quality and the rating in Elo points above an average starter, with the date of the last start.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "starts",
+      "description": "Starts",
+      "type": "integer"
+     },
+     {
+      "name": "weighted_batters_faced",
+      "description": "Weighted batters faced",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "k_minus_bb_pct",
+      "description": "K value minus bb percentage",
+      "type": "number"
+     },
+     {
+      "name": "quality",
+      "description": "Quality",
+      "type": "number"
+     },
+     {
+      "name": "rating_points",
+      "description": "Rating points",
+      "type": "number"
+     },
+     {
+      "name": "last_start",
+      "description": "Last start",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pitch-tunneling",
+   "path": "data/pitch-tunneling.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Pitch tunneling, one row per pitcher and pair of pitch types thrown back to back in the same plate appearance (40+ sequences): separation in inches at release, at the hitter's decision point and at the plate, late break difference, velocity gap, share of true tunnels, whiffs and chases on the second pitch, and our Tunnel Score (percentile).",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "first_pitch",
+      "description": "First pitch",
+      "type": "string"
+     },
+     {
+      "name": "second_pitch",
+      "description": "Second pitch",
+      "type": "string"
+     },
+     {
+      "name": "sequences",
+      "description": "Sequences",
+      "type": "integer"
+     },
+     {
+      "name": "plate_appearances",
+      "description": "Plate appearances",
+      "type": "integer"
+     },
+     {
+      "name": "release_sep_in",
+      "description": "Release sep in",
+      "type": "number"
+     },
+     {
+      "name": "tunnel_sep_in",
+      "description": "Tunnel sep in",
+      "type": "number"
+     },
+     {
+      "name": "plate_sep_in",
+      "description": "Plate sep in",
+      "type": "number"
+     },
+     {
+      "name": "late_break_diff_in",
+      "description": "Late break diff in",
+      "type": "number"
+     },
+     {
+      "name": "velo_gap_mph",
+      "description": "Velocity (mph) gap mph",
+      "type": "number"
+     },
+     {
+      "name": "true_tunnel_rate",
+      "description": "True tunnel rate",
+      "type": "number"
+     },
+     {
+      "name": "swings",
+      "description": "Swings",
+      "type": "integer"
+     },
+     {
+      "name": "whiffs",
+      "description": "Whiffs",
+      "type": "integer"
+     },
+     {
+      "name": "out_of_zone",
+      "description": "Out of zone",
+      "type": "integer"
+     },
+     {
+      "name": "chases",
+      "description": "Chases",
+      "type": "integer"
+     },
+     {
+      "name": "whiff_pct",
+      "description": "Whiff percentage",
+      "type": "number"
+     },
+     {
+      "name": "chase_pct",
+      "description": "Chase percentage",
+      "type": "number"
+     },
+     {
+      "name": "tight_percentile",
+      "description": "Tight percentile",
+      "type": "number"
+     },
+     {
+      "name": "split_percentile",
+      "description": "Split percentile",
+      "type": "number"
+     },
+     {
+      "name": "tunnel_score",
+      "description": "Tunnel score",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "matchup-projections",
+   "path": "data/matchup-projections.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Batter versus pitcher projections from our matchup model (dn-mx-1), one row per pair of a qualified batter and a starter with 20+ starts this season: projected strikeout, walk and home run probability per plate appearance, projected xwOBA and the arsenal-fit adjustment in xwOBA points (positive favours the batter).",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "batter_id",
+      "description": "Batter identifier",
+      "type": "integer"
+     },
+     {
+      "name": "batter",
+      "description": "Batter",
+      "type": "string"
+     },
+     {
+      "name": "batter_team",
+      "description": "Batter team",
+      "type": "string"
+     },
+     {
+      "name": "pitcher_id",
+      "description": "Pitcher identifier",
+      "type": "integer"
+     },
+     {
+      "name": "pitcher",
+      "description": "Pitcher",
+      "type": "string"
+     },
+     {
+      "name": "pitcher_team",
+      "description": "Pitcher team",
+      "type": "string"
+     },
+     {
+      "name": "k_prob",
+      "description": "K value probability",
+      "type": "number"
+     },
+     {
+      "name": "bb_prob",
+      "description": "Bb probability",
+      "type": "number"
+     },
+     {
+      "name": "hr_prob",
+      "description": "Hr probability",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "arsenal_fit",
+      "description": "Arsenal fit",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "war",
+   "path": "data/war.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Nightly WAR, our wins above replacement, one row per player, club and kind (bat = position player, pit = pitcher) this season: playing time, batting, baserunning, fielding, positional, league and replacement runs, FIP and RA9 inputs, average leverage, runs above replacement and WAR (FIP-based and RA9-based for pitchers).",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "kind",
+      "description": "Kind",
+      "type": "string"
+     },
+     {
+      "name": "position",
+      "description": "Playing position",
+      "type": "string"
+     },
+     {
+      "name": "g",
+      "description": "Games",
+      "type": "integer"
+     },
+     {
+      "name": "gs",
+      "description": "Gs",
+      "type": "integer"
+     },
+     {
+      "name": "pa",
+      "description": "Points against",
+      "type": "integer"
+     },
+     {
+      "name": "outs",
+      "description": "Outs",
+      "type": "integer"
+     },
+     {
+      "name": "batting_runs",
+      "description": "Batting runs",
+      "type": "number"
+     },
+     {
+      "name": "baserunning_runs",
+      "description": "Baserunning runs",
+      "type": "number"
+     },
+     {
+      "name": "fielding_runs",
+      "description": "Fielding runs",
+      "type": "number"
+     },
+     {
+      "name": "positional_runs",
+      "description": "Positional runs",
+      "type": "number"
+     },
+     {
+      "name": "league_runs",
+      "description": "League runs",
+      "type": "number"
+     },
+     {
+      "name": "replacement_runs",
+      "description": "Replacement runs",
+      "type": "number"
+     },
+     {
+      "name": "fip",
+      "description": "FIP (fielding independent pitching)",
+      "type": "number"
+     },
+     {
+      "name": "ra9",
+      "description": "Ra 9",
+      "type": "number"
+     },
+     {
+      "name": "avg_entry_leverage",
+      "description": "Average entry leverage",
+      "type": "number"
+     },
+     {
+      "name": "runs_above_replacement",
+      "description": "Runs above replacement",
+      "type": "number"
+     },
+     {
+      "name": "war",
+      "description": "War",
+      "type": "number"
+     },
+     {
+      "name": "war_ra9",
+      "description": "War ra 9",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "fielding",
+   "path": "data/fielding.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Defensive metrics from our fielding model, one row per player, club and position this season: outs played, chances, plays made and expected, outs above average, range runs, arm runs, and for catchers stolen-base attempts, caught stealing above average, called pitches, framing strikes and framing runs, with total fielding runs.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "position",
+      "description": "Playing position",
+      "type": "string"
+     },
+     {
+      "name": "outs_played",
+      "description": "Outs played",
+      "type": "integer"
+     },
+     {
+      "name": "chances",
+      "description": "Chances",
+      "type": "integer"
+     },
+     {
+      "name": "plays_made",
+      "description": "Plays made",
+      "type": "integer"
+     },
+     {
+      "name": "expected_plays",
+      "description": "Expected plays",
+      "type": "number"
+     },
+     {
+      "name": "outs_above_average",
+      "description": "Outs above average",
+      "type": "number"
+     },
+     {
+      "name": "range_runs",
+      "description": "Range runs",
+      "type": "number"
+     },
+     {
+      "name": "arm_opportunities",
+      "description": "Arm opportunities",
+      "type": "integer"
+     },
+     {
+      "name": "arm_runs",
+      "description": "Arm runs",
+      "type": "number"
+     },
+     {
+      "name": "steal_attempts_against",
+      "description": "Steal attempts against",
+      "type": "integer"
+     },
+     {
+      "name": "caught_stealing",
+      "description": "Caught stealing",
+      "type": "integer"
+     },
+     {
+      "name": "caught_stealing_above_avg",
+      "description": "Caught stealing above average",
+      "type": "number"
+     },
+     {
+      "name": "stolen_base_runs",
+      "description": "Stolen base runs",
+      "type": "number"
+     },
+     {
+      "name": "called_pitches",
+      "description": "Called pitches",
+      "type": "integer"
+     },
+     {
+      "name": "framing_strikes",
+      "description": "Framing strikes",
+      "type": "number"
+     },
+     {
+      "name": "framing_runs",
+      "description": "Framing runs",
+      "type": "number"
+     },
+     {
+      "name": "fielding_runs",
+      "description": "Fielding runs",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "baserunning",
+   "path": "data/baserunning.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Baserunning runs from our model, one row per player and club this season: steals, caught stealing, pickoffs and steal runs, extra bases taken on hits, advances on fly balls, ground balls and wild pitches, double plays grounded into versus expected, and total baserunning runs.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "sb",
+      "description": "Sb",
+      "type": "integer"
+     },
+     {
+      "name": "picked_off",
+      "description": "Picked off",
+      "type": "integer"
+     },
+     {
+      "name": "steal_opportunities",
+      "description": "Steal opportunities",
+      "type": "integer"
+     },
+     {
+      "name": "steal_runs",
+      "description": "Steal runs",
+      "type": "number"
+     },
+     {
+      "name": "extra_base_opportunities",
+      "description": "Extra base opportunities",
+      "type": "integer"
+     },
+     {
+      "name": "extra_bases_taken",
+      "description": "Extra bases taken",
+      "type": "integer"
+     },
+     {
+      "name": "outs_on_extra_bases",
+      "description": "Outs on extra bases",
+      "type": "integer"
+     },
+     {
+      "name": "extra_base_runs",
+      "description": "Extra base runs",
+      "type": "number"
+     },
+     {
+      "name": "fly_ball_opportunities",
+      "description": "Fly ball opportunities",
+      "type": "integer"
+     },
+     {
+      "name": "fly_ball_advances",
+      "description": "Fly ball advances",
+      "type": "integer"
+     },
+     {
+      "name": "fly_ball_runs",
+      "description": "Fly ball runs",
+      "type": "number"
+     },
+     {
+      "name": "ground_ball_opportunities",
+      "description": "Ground ball opportunities",
+      "type": "integer"
+     },
+     {
+      "name": "ground_ball_runs",
+      "description": "Ground ball runs",
+      "type": "number"
+     },
+     {
+      "name": "wild_pitch_opportunities",
+      "description": "Wild pitch opportunities",
+      "type": "integer"
+     },
+     {
+      "name": "wild_pitch_runs",
+      "description": "Wild pitch runs",
+      "type": "number"
+     },
+     {
+      "name": "double_play_opportunities",
+      "description": "Double play opportunities",
+      "type": "integer"
+     },
+     {
+      "name": "double_plays",
+      "description": "Double plays",
+      "type": "integer"
+     },
+     {
+      "name": "expected_double_plays",
+      "description": "Expected double plays",
+      "type": "number"
+     },
+     {
+      "name": "double_play_runs",
+      "description": "Double play runs",
+      "type": "number"
+     },
+     {
+      "name": "baserunning_runs",
+      "description": "Baserunning runs",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "team-positions",
+   "path": "data/team-positions.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Production by fielding position for every club this season, one row per club and position: plate appearances, wOBA, xwOBA, RE24, strikeout rate, the league xwOBA at that position, the club's rank among the 30 and its most used player there.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "position",
+      "description": "Playing position",
+      "type": "string"
+     },
+     {
+      "name": "pa",
+      "description": "Points against",
+      "type": "integer"
+     },
+     {
+      "name": "woba",
+      "description": "WOBA (weighted on-base average)",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "re24",
+      "description": "Run expectancy added (RE24)",
+      "type": "number"
+     },
+     {
+      "name": "k_pct",
+      "description": "K value percentage",
+      "type": "number"
+     },
+     {
+      "name": "league_xwoba",
+      "description": "League expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "xwoba_rank",
+      "description": "Expected wOBA rank",
+      "type": "integer"
+     },
+     {
+      "name": "primary_player_id",
+      "description": "Primary player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "primary_player",
+      "description": "Primary player",
+      "type": "string"
+     },
+     {
+      "name": "primary_player_pa",
+      "description": "Primary player points against",
+      "type": "integer"
+     }
+    ]
+   }
+  },
+  {
+   "name": "park-factors",
+   "path": "data/park-factors.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Run park factors for the 30 home ballparks: games in the sample, seasons used, runs per game at home and on the road (both clubs), the raw ratio, the regression weight, our regressed run factor (1.00 = neutral) and this season's raw home run factor.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "venue_id",
+      "description": "Venue identifier",
+      "type": "integer"
+     },
+     {
+      "name": "ballpark",
+      "description": "Ballpark",
+      "type": "string"
+     },
+     {
+      "name": "games",
+      "description": "Games",
+      "type": "integer"
+     },
+     {
+      "name": "seasons",
+      "description": "Seasons",
+      "type": "string"
+     },
+     {
+      "name": "home_runs_per_game",
+      "description": "Home runs per game",
+      "type": "number"
+     },
+     {
+      "name": "road_runs_per_game",
+      "description": "Road runs per game",
+      "type": "number"
+     },
+     {
+      "name": "raw_run_factor",
+      "description": "Raw run factor",
+      "type": "number"
+     },
+     {
+      "name": "regression_weight",
+      "description": "Regression weight",
+      "type": "number"
+     },
+     {
+      "name": "run_factor",
+      "description": "Run factor",
+      "type": "number"
+     },
+     {
+      "name": "season_hr_factor",
+      "description": "Season hr factor",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "power-ratings",
+   "path": "data/power-ratings.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Daily power ratings for every club this season, built only from games finished before that morning: rating (1500 = average, Elo points), rank, the results, bats and arms components, rotation and bullpen points, xwOBA for and against, and the record, runs and last-ten form going in.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "rating",
+      "description": "Rating",
+      "type": "number"
+     },
+     {
+      "name": "rank",
+      "description": "Rank",
+      "type": "integer"
+     },
+     {
+      "name": "elo",
+      "description": "Elo rating",
+      "type": "number"
+     },
+     {
+      "name": "results_points",
+      "description": "Results points",
+      "type": "number"
+     },
+     {
+      "name": "bats_points",
+      "description": "Bats points",
+      "type": "number"
+     },
+     {
+      "name": "arms_points",
+      "description": "Arms points",
+      "type": "number"
+     },
+     {
+      "name": "rotation_points",
+      "description": "Rotation points",
+      "type": "number"
+     },
+     {
+      "name": "bullpen_points",
+      "description": "Bullpen points",
+      "type": "number"
+     },
+     {
+      "name": "xwoba",
+      "description": "Expected wOBA",
+      "type": "number"
+     },
+     {
+      "name": "rotation_xwoba_allowed",
+      "description": "Rotation expected wOBA allowed",
+      "type": "number"
+     },
+     {
+      "name": "bullpen_xwoba_allowed",
+      "description": "Bullpen expected wOBA allowed",
+      "type": "number"
+     },
+     {
+      "name": "w",
+      "description": "Wins",
+      "type": "integer"
+     },
+     {
+      "name": "l",
+      "description": "Losses",
+      "type": "integer"
+     },
+     {
+      "name": "runs_scored",
+      "description": "Runs scored",
+      "type": "integer"
+     },
+     {
+      "name": "runs_allowed",
+      "description": "Runs allowed",
+      "type": "integer"
+     },
+     {
+      "name": "last10_wins",
+      "description": "Last 10 wins",
+      "type": "integer"
+     },
+     {
+      "name": "last10_games",
+      "description": "Last 10 games",
+      "type": "integer"
+     }
+    ]
+   }
+  },
+  {
+   "name": "playoff-odds",
+   "path": "data/playoff-odds.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Playoff odds history from our season simulation (10,000 simulated seasons per snapshot), one row per club and snapshot (opening day, every Monday, every day of the postseason): record, rating, games left, strength of schedule, projected wins with 10th and 90th percentile, and the probability of making the playoffs, winning the division, a wild card, a bye, each round, the pennant and the World Series.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "phase",
+      "description": "Phase",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "w",
+      "description": "Wins",
+      "type": "integer"
+     },
+     {
+      "name": "l",
+      "description": "Losses",
+      "type": "integer"
+     },
+     {
+      "name": "rating",
+      "description": "Rating",
+      "type": "number"
+     },
+     {
+      "name": "games_left",
+      "description": "Games left",
+      "type": "integer"
+     },
+     {
+      "name": "strength_of_schedule",
+      "description": "Strength of schedule",
+      "type": "number"
+     },
+     {
+      "name": "projected_wins",
+      "description": "Projected wins",
+      "type": "number"
+     },
+     {
+      "name": "wins_p10",
+      "description": "Wins probability 10",
+      "type": "integer"
+     },
+     {
+      "name": "wins_p90",
+      "description": "Wins probability 90",
+      "type": "integer"
+     },
+     {
+      "name": "playoff_prob",
+      "description": "Playoff probability",
+      "type": "number"
+     },
+     {
+      "name": "division_prob",
+      "description": "Division probability",
+      "type": "number"
+     },
+     {
+      "name": "wild_card_prob",
+      "description": "Wild card probability",
+      "type": "number"
+     },
+     {
+      "name": "bye_prob",
+      "description": "Bye probability",
+      "type": "number"
+     },
+     {
+      "name": "division_series_prob",
+      "description": "Division series probability",
+      "type": "number"
+     },
+     {
+      "name": "championship_series_prob",
+      "description": "Championship series probability",
+      "type": "number"
+     },
+     {
+      "name": "pennant_prob",
+      "description": "Pennant probability",
+      "type": "number"
+     },
+     {
+      "name": "world_series_prob",
+      "description": "World series probability",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "game-predictions",
+   "path": "data/game-predictions.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Our pre-game win probabilities for every game this season against the result, one row per game: home win probability, both clubs' ratings, starting pitchers, the Elo-point components of the home edge (home field, results, bats, bullpen, starters) and the final score. Model probabilities, not betting odds; this season's were computed after the fact from data available before each first pitch, with a model trained on the previous season.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "game_pk",
+      "description": "Game pk",
+      "type": "integer"
+     },
+     {
+      "name": "game_type",
+      "description": "Game type",
+      "type": "string"
+     },
+     {
+      "name": "away",
+      "description": "Away team",
+      "type": "string"
+     },
+     {
+      "name": "home",
+      "description": "Home team",
+      "type": "string"
+     },
+     {
+      "name": "home_win_prob",
+      "description": "Home win probability",
+      "type": "number"
+     },
+     {
+      "name": "home_rating",
+      "description": "Home rating",
+      "type": "number"
+     },
+     {
+      "name": "away_rating",
+      "description": "Away rating",
+      "type": "number"
+     },
+     {
+      "name": "home_starter_id",
+      "description": "Home starter identifier",
+      "type": "integer"
+     },
+     {
+      "name": "home_starter",
+      "description": "Home starter",
+      "type": "string"
+     },
+     {
+      "name": "away_starter_id",
+      "description": "Away starter identifier",
+      "type": "integer"
+     },
+     {
+      "name": "away_starter",
+      "description": "Away starter",
+      "type": "string"
+     },
+     {
+      "name": "home_field_points",
+      "description": "Home field points",
+      "type": "number"
+     },
+     {
+      "name": "results_points",
+      "description": "Results points",
+      "type": "number"
+     },
+     {
+      "name": "bats_points",
+      "description": "Bats points",
+      "type": "number"
+     },
+     {
+      "name": "bullpen_points",
+      "description": "Bullpen points",
+      "type": "number"
+     },
+     {
+      "name": "starters_points",
+      "description": "Starters points",
+      "type": "number"
+     },
+     {
+      "name": "away_score",
+      "description": "Away score",
+      "type": "integer"
+     },
+     {
+      "name": "home_score",
+      "description": "Home score",
+      "type": "integer"
+     },
+     {
+      "name": "home_won",
+      "description": "Home won",
+      "type": "boolean"
+     },
+     {
+      "name": "favorite_won",
+      "description": "Favorite won",
+      "type": "boolean"
+     },
+     {
+      "name": "kind",
+      "description": "Kind",
+      "type": "string"
+     },
+     {
+      "name": "model",
+      "description": "Model",
+      "type": "string"
+     },
+     {
+      "name": "url",
+      "description": "Page with more detail on the source site",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "dfs-projections",
+   "path": "data/dfs-projections.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Daily fantasy projections against results for every starter this season (lineup batters and starting pitchers), one row per player per game: our walk-forward projection made only from earlier games, floor, ceiling and boom probability under DraftKings and FanDuel classic scoring, the fantasy points actually scored and the projection's components. No salaries.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "game_pk",
+      "description": "Game pk",
+      "type": "integer"
+     },
+     {
+      "name": "game_type",
+      "description": "Game type",
+      "type": "string"
+     },
+     {
+      "name": "player_id",
+      "description": "Player identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "role",
+      "description": "Role",
+      "type": "string"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "opponent",
+      "description": "Opponent",
+      "type": "string"
+     },
+     {
+      "name": "home_away",
+      "description": "Home away",
+      "type": "string"
+     },
+     {
+      "name": "lineup_slot",
+      "description": "Lineup slot",
+      "type": "integer"
+     },
+     {
+      "name": "position",
+      "description": "Playing position",
+      "type": "string"
+     },
+     {
+      "name": "opposing_starter_id",
+      "description": "Opposing starter identifier",
+      "type": "integer"
+     },
+     {
+      "name": "opposing_starter_hand",
+      "description": "Opposing starter hand",
+      "type": "string"
+     },
+     {
+      "name": "dk_projection",
+      "description": "Dk projection",
+      "type": "number"
+     },
+     {
+      "name": "dk_floor",
+      "description": "Dk floor",
+      "type": "number"
+     },
+     {
+      "name": "dk_ceiling",
+      "description": "Dk ceiling",
+      "type": "number"
+     },
+     {
+      "name": "dk_boom_prob",
+      "description": "Dk boom probability",
+      "type": "number"
+     },
+     {
+      "name": "dk_points",
+      "description": "Dk points",
+      "type": "number"
+     },
+     {
+      "name": "fd_projection",
+      "description": "Fd projection",
+      "type": "number"
+     },
+     {
+      "name": "fd_floor",
+      "description": "Fd floor",
+      "type": "number"
+     },
+     {
+      "name": "fd_ceiling",
+      "description": "Fd ceiling",
+      "type": "number"
+     },
+     {
+      "name": "fd_points",
+      "description": "Fd points",
+      "type": "number"
+     },
+     {
+      "name": "dk_baseline",
+      "description": "Dk baseline",
+      "type": "number"
+     },
+     {
+      "name": "skill_effect",
+      "description": "Skill effect",
+      "type": "number"
+     },
+     {
+      "name": "form_effect",
+      "description": "Form effect",
+      "type": "number"
+     },
+     {
+      "name": "matchup_effect",
+      "description": "Matchup effect",
+      "type": "number"
+     },
+     {
+      "name": "lineup_effect",
+      "description": "Lineup effect",
+      "type": "number"
+     },
+     {
+      "name": "park_effect",
+      "description": "Park effect",
+      "type": "number"
+     },
+     {
+      "name": "weather_effect",
+      "description": "Weather effect",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "model-calibration",
+   "path": "data/model-calibration.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Calibration of our models, one row per model, target, sample and probability bin: bin bounds, cases, the average prediction and what actually happened, for win expectancy, expected batting average, the matchup model (K, BB, HR, xwOBA), playoff odds, game predictions, the fielding out model and the fantasy projections.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "model",
+      "description": "Model",
+      "type": "string"
+     },
+     {
+      "name": "target",
+      "description": "Target",
+      "type": "string"
+     },
+     {
+      "name": "sample",
+      "description": "Sample",
+      "type": "string"
+     },
+     {
+      "name": "bin",
+      "description": "Bin",
+      "type": "integer"
+     },
+     {
+      "name": "bin_low",
+      "description": "Bin low",
+      "type": "number"
+     },
+     {
+      "name": "bin_high",
+      "description": "Bin high",
+      "type": "number"
+     },
+     {
+      "name": "n",
+      "description": "Count",
+      "type": "integer"
+     },
+     {
+      "name": "predicted",
+      "description": "Predicted",
+      "type": "number"
+     },
+     {
+      "name": "actual",
+      "description": "Actual",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "benchmarks",
+   "path": "data/benchmarks.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "How closely our metrics match an independent reference, one row per metric: players compared, correlation, mean absolute difference, bias and RMSE (rate stats and expected stats against the league's public figures; WAR and its components against the league's sabermetric figures). Summary statistics only, no reference values.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "group",
+      "description": "Group",
+      "type": "string"
+     },
+     {
+      "name": "metric",
+      "description": "Metric",
+      "type": "string"
+     },
+     {
+      "name": "reference",
+      "description": "Reference",
+      "type": "string"
+     },
+     {
+      "name": "n",
+      "description": "Count",
+      "type": "integer"
+     },
+     {
+      "name": "correlation",
+      "description": "Correlation",
+      "type": "number"
+     },
+     {
+      "name": "mean_abs_diff",
+      "description": "Mean abs diff",
+      "type": "number"
+     },
+     {
+      "name": "bias",
+      "description": "Bias",
+      "type": "number"
+     },
+     {
+      "name": "rmse",
+      "description": "Rmse",
+      "type": "number"
+     }
+    ]
+   }
+  },
+  {
+   "name": "umpires",
+   "path": "data/umpires.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Home plate umpire season lines, one row per umpire this season: games, called pitches, accuracy against the rulebook zone, called strikes versus expected (also per 100 called pitches), runs moved by missed calls per game, average favour to the home team and to pitchers per game, in-game consistency and ABS challenges in his games.",
+   "schema": {
+    "fields": [
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "umpire_id",
+      "description": "Umpire identifier",
+      "type": "integer"
+     },
+     {
+      "name": "name",
+      "description": "Name",
+      "type": "string"
+     },
+     {
+      "name": "games",
+      "description": "Games",
+      "type": "integer"
+     },
+     {
+      "name": "called_pitches",
+      "description": "Called pitches",
+      "type": "integer"
+     },
+     {
+      "name": "correct_calls",
+      "description": "Correct calls",
+      "type": "integer"
+     },
+     {
+      "name": "accuracy",
+      "description": "Accuracy",
+      "type": "number"
+     },
+     {
+      "name": "called_strikes",
+      "description": "Called strikes",
+      "type": "integer"
+     },
+     {
+      "name": "expected_called_strikes",
+      "description": "Expected called strikes",
+      "type": "number"
+     },
+     {
+      "name": "called_strikes_above_expected_per_100",
+      "description": "Called strikes above expected per 100",
+      "type": "number"
+     },
+     {
+      "name": "in_zone_pitches",
+      "description": "In zone pitches",
+      "type": "integer"
+     },
+     {
+      "name": "in_zone_called_strikes",
+      "description": "In zone called strikes",
+      "type": "integer"
+     },
+     {
+      "name": "out_of_zone_pitches",
+      "description": "Out of zone pitches",
+      "type": "integer"
+     },
+     {
+      "name": "out_of_zone_called_balls",
+      "description": "Out of zone called balls",
+      "type": "integer"
+     },
+     {
+      "name": "runs_moved_per_game",
+      "description": "Runs moved per game",
+      "type": "number"
+     },
+     {
+      "name": "home_team_favor_runs_per_game",
+      "description": "Home team favor runs per game",
+      "type": "number"
+     },
+     {
+      "name": "pitcher_favor_runs_per_game",
+      "description": "Pitcher favor runs per game",
+      "type": "number"
+     },
+     {
+      "name": "consistency",
+      "description": "Consistency",
+      "type": "number"
+     },
+     {
+      "name": "games_with_abs",
+      "description": "Games with abs",
+      "type": "integer"
+     },
+     {
+      "name": "abs_challenges",
+      "description": "Abs challenges",
+      "type": "integer"
+     },
+     {
+      "name": "abs_overturned",
+      "description": "Abs overturned",
+      "type": "integer"
+     },
+     {
+      "name": "url",
+      "description": "Page with more detail on the source site",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "umpire-games",
+   "path": "data/umpire-games.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Home plate umpire scorecards, one row per game this season (regular season and postseason): umpire, called pitches, correct calls, accuracy, called strikes versus expected, missed calls, runs moved, favour to the home team and to pitchers in runs, consistency and ABS challenges.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "game_pk",
+      "description": "Game pk",
+      "type": "integer"
+     },
+     {
+      "name": "game_type",
+      "description": "Game type",
+      "type": "string"
+     },
+     {
+      "name": "away",
+      "description": "Away team",
+      "type": "string"
+     },
+     {
+      "name": "home",
+      "description": "Home team",
+      "type": "string"
+     },
+     {
+      "name": "umpire_id",
+      "description": "Umpire identifier",
+      "type": "integer"
+     },
+     {
+      "name": "umpire",
+      "description": "Umpire",
+      "type": "string"
+     },
+     {
+      "name": "called_pitches",
+      "description": "Called pitches",
+      "type": "integer"
+     },
+     {
+      "name": "correct_calls",
+      "description": "Correct calls",
+      "type": "integer"
+     },
+     {
+      "name": "accuracy",
+      "description": "Accuracy",
+      "type": "number"
+     },
+     {
+      "name": "in_zone_pitches",
+      "description": "In zone pitches",
+      "type": "integer"
+     },
+     {
+      "name": "in_zone_called_strikes",
+      "description": "In zone called strikes",
+      "type": "integer"
+     },
+     {
+      "name": "out_of_zone_pitches",
+      "description": "Out of zone pitches",
+      "type": "integer"
+     },
+     {
+      "name": "out_of_zone_called_balls",
+      "description": "Out of zone called balls",
+      "type": "integer"
+     },
+     {
+      "name": "called_strikes",
+      "description": "Called strikes",
+      "type": "integer"
+     },
+     {
+      "name": "expected_called_strikes",
+      "description": "Expected called strikes",
+      "type": "number"
+     },
+     {
+      "name": "missed_calls",
+      "description": "Missed calls",
+      "type": "integer"
+     },
+     {
+      "name": "runs_moved",
+      "description": "Runs moved",
+      "type": "number"
+     },
+     {
+      "name": "home_team_favor_runs",
+      "description": "Home team favor runs",
+      "type": "number"
+     },
+     {
+      "name": "pitcher_favor_runs",
+      "description": "Pitcher favor runs",
+      "type": "number"
+     },
+     {
+      "name": "consistency",
+      "description": "Consistency",
+      "type": "number"
+     },
+     {
+      "name": "abs_challenges",
+      "description": "Abs challenges",
+      "type": "integer"
+     },
+     {
+      "name": "abs_overturned",
+      "description": "Abs overturned",
+      "type": "integer"
+     }
+    ]
+   }
+  },
+  {
+   "name": "missed-calls",
+   "path": "data/missed-calls.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Every missed ball-strike call this season by our rulebook-zone model, one row per pitch: game, umpire, inning, count, batter, pitcher, the call made, how many inches it missed by, the run value moved, leverage index, leverage-weighted impact and whether an ABS challenge overturned it. Derived measures only, no pitch coordinates.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "game_pk",
+      "description": "Game pk",
+      "type": "integer"
+     },
+     {
+      "name": "game_type",
+      "description": "Game type",
+      "type": "string"
+     },
+     {
+      "name": "umpire_id",
+      "description": "Umpire identifier",
+      "type": "integer"
+     },
+     {
+      "name": "umpire",
+      "description": "Umpire",
+      "type": "string"
+     },
+     {
+      "name": "inning",
+      "description": "Inning",
+      "type": "integer"
+     },
+     {
+      "name": "half",
+      "description": "Half",
+      "type": "string"
+     },
+     {
+      "name": "balls",
+      "description": "Balls",
+      "type": "integer"
+     },
+     {
+      "name": "strikes",
+      "description": "Strikes",
+      "type": "integer"
+     },
+     {
+      "name": "batter_id",
+      "description": "Batter identifier",
+      "type": "integer"
+     },
+     {
+      "name": "batter",
+      "description": "Batter",
+      "type": "string"
+     },
+     {
+      "name": "batter_side",
+      "description": "Batter side",
+      "type": "string"
+     },
+     {
+      "name": "pitcher_id",
+      "description": "Pitcher identifier",
+      "type": "integer"
+     },
+     {
+      "name": "pitcher",
+      "description": "Pitcher",
+      "type": "string"
+     },
+     {
+      "name": "call_made",
+      "description": "Call made",
+      "type": "string"
+     },
+     {
+      "name": "missed_by_in",
+      "description": "Missed by in",
+      "type": "number"
+     },
+     {
+      "name": "run_value",
+      "description": "Run value",
+      "type": "number"
+     },
+     {
+      "name": "leverage_index",
+      "description": "Leverage index",
+      "type": "number"
+     },
+     {
+      "name": "impact",
+      "description": "Impact",
+      "type": "number"
+     },
+     {
+      "name": "overturned",
+      "description": "Overturned",
+      "type": "boolean"
+     }
+    ]
+   }
+  },
+  {
+   "name": "abs-challenges",
+   "path": "data/abs-challenges.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Every ABS (automated ball-strike) challenge this season, one row per challenged pitch: game, inning, count, the club and player who challenged and his role, batter, pitcher, home plate umpire, the umpire's original call, whether it was overturned, and for calls our zone model also graded as missed, the inches missed and run value.",
+   "schema": {
+    "fields": [
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "game_pk",
+      "description": "Game pk",
+      "type": "integer"
+     },
+     {
+      "name": "game_type",
+      "description": "Game type",
+      "type": "string"
+     },
+     {
+      "name": "inning",
+      "description": "Inning",
+      "type": "integer"
+     },
+     {
+      "name": "half",
+      "description": "Half",
+      "type": "string"
+     },
+     {
+      "name": "balls",
+      "description": "Balls",
+      "type": "integer"
+     },
+     {
+      "name": "strikes",
+      "description": "Strikes",
+      "type": "integer"
+     },
+     {
+      "name": "outs",
+      "description": "Outs",
+      "type": "integer"
+     },
+     {
+      "name": "challenging_team",
+      "description": "Challenging team",
+      "type": "string"
+     },
+     {
+      "name": "challenger_id",
+      "description": "Challenger identifier",
+      "type": "integer"
+     },
+     {
+      "name": "challenger",
+      "description": "Challenger",
+      "type": "string"
+     },
+     {
+      "name": "challenger_role",
+      "description": "Challenger role",
+      "type": "string"
+     },
+     {
+      "name": "batter_id",
+      "description": "Batter identifier",
+      "type": "integer"
+     },
+     {
+      "name": "batter",
+      "description": "Batter",
+      "type": "string"
+     },
+     {
+      "name": "pitcher_id",
+      "description": "Pitcher identifier",
+      "type": "integer"
+     },
+     {
+      "name": "pitcher",
+      "description": "Pitcher",
+      "type": "string"
+     },
+     {
+      "name": "umpire_id",
+      "description": "Umpire identifier",
+      "type": "integer"
+     },
+     {
+      "name": "umpire",
+      "description": "Umpire",
+      "type": "string"
+     },
+     {
+      "name": "original_call",
+      "description": "Original call",
+      "type": "string"
+     },
+     {
+      "name": "overturned",
+      "description": "Overturned",
+      "type": "boolean"
+     },
+     {
+      "name": "missed_by_in",
+      "description": "Missed by in",
+      "type": "number"
+     },
+     {
+      "name": "run_value",
+      "description": "Run value",
       "type": "number"
      }
     ]

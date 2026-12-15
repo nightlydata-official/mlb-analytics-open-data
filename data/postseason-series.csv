@@ -1,0 +1,23 @@
+season,round,series,winner,loser,winner_wins,loser_wins,games,best_of,winner_runs,loser_runs,home_field,start_date,end_date
+2025,wild_card,AL Wild Card Series,NYY,BOS,2,1,3,3,9,6,NYY,2025-09-30,2025-10-02
+2025,wild_card,AL Wild Card Series,DET,CLE,2,1,3,3,9,10,CLE,2025-09-30,2025-10-02
+2025,wild_card,NL Wild Card Series,LAD,CIN,2,0,2,3,18,9,LAD,2025-09-30,2025-10-01
+2025,wild_card,NL Wild Card Series,CHC,SD,2,1,3,3,6,5,CHC,2025-09-30,2025-10-02
+2025,division_series,AL Division Series,SEA,DET,3,2,5,5,19,20,SEA,2025-10-04,2025-10-10
+2025,division_series,AL Division Series,TOR,NYY,3,1,4,5,34,19,TOR,2025-10-04,2025-10-08
+2025,division_series,NL Division Series,LAD,PHI,3,1,4,5,13,15,PHI,2025-10-04,2025-10-09
+2025,division_series,NL Division Series,MIL,CHC,3,2,5,5,22,17,MIL,2025-10-04,2025-10-11
+2025,league_championship,AL Championship Series,TOR,SEA,4,3,7,7,37,30,TOR,2025-10-12,2025-10-20
+2025,league_championship,NL Championship Series,LAD,MIL,4,0,4,7,15,4,MIL,2025-10-13,2025-10-17
+2025,world_series,World Series,LAD,TOR,4,3,7,7,26,34,TOR,2025-10-24,2025-11-01
+2026,wild_card,AL Wild Card Series,NYY,BOS,2,0,2,3,18,2,NYY,2026-09-29,2026-09-30
+2026,wild_card,AL Wild Card Series,CWS,HOU,2,0,2,3,13,6,HOU,2026-09-29,2026-09-30
+2026,wild_card,NL Wild Card Series,ATL,PHI,2,1,3,3,14,9,ATL,2026-09-29,2026-10-01
+2026,wild_card,NL Wild Card Series,SD,CHC,2,0,2,3,12,1,SD,2026-09-29,2026-09-30
+2026,division_series,AL Division Series,CLE,CWS,3,2,5,5,23,15,CLE,2026-10-03,2026-10-10
+2026,division_series,AL Division Series,TB,NYY,3,0,3,5,10,5,TB,2026-10-03,2026-10-07
+2026,division_series,NL Division Series,MIL,SD,3,1,4,5,13,10,MIL,2026-10-03,2026-10-07
+2026,division_series,NL Division Series,LAD,ATL,3,1,4,5,14,8,LAD,2026-10-03,2026-10-07
+2026,league_championship,NL Championship Series,MIL,LAD,4,0,4,7,21,11,MIL,2026-10-11,2026-10-15
+2026,league_championship,AL Championship Series,TB,CLE,4,2,6,7,25,18,TB,2026-10-12,2026-10-19
+2026,world_series,World Series,MIL,TB,4,1,5,7,25,12,MIL,2026-10-23,2026-10-28
