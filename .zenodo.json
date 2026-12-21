@@ -11,6 +11,7 @@
  "license": "cc-by-4.0",
  "access_right": "open",
  "version": "2026.12.21",
+ "notes": "Data as of 2026-12-21T10:08:13Z (UTC). Model version: lw,re,we,xw:2026-12-15; po,dfs:2026-12-07; gp(dn-gp-1):2026-12-21; mx(dn-mx-1):2026-12-20; code 34494703. This Zenodo version is frozen: use it for point-in-time research.",
  "keywords": [
   "baseball",
   "sports",

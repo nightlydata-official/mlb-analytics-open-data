@@ -3,7 +3,7 @@
 
 Weekly MLB batting and pitching with expected stats, pitch arsenals, games, ballparks and run value models. Updated every week from the live data on [dugoutnightly.com](https://dugoutnightly.com/data-license?utm_source=github).
 
-Last update: **2026-12-21** · 59 tables · License: **CC BY 4.0**
+Last update: **2026-12-21** · 61 tables · License: **CC BY 4.0**
 
 ## Quick start
 
@@ -64,7 +64,7 @@ Live JSON: https://dugoutnightly.com/api/open?part=pitch-arsenal
 ### games
 Every finished game this season: date, teams, score, innings, hits, errors, ballpark, attendance and duration.
 
-- `data/games.csv` (2469 rows, 16 columns)
+- `data/games.csv` (2469 rows, 18 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=games
 
@@ -115,7 +115,7 @@ Live JSON: https://dugoutnightly.com/api/open?part=team-records
 ### team-game-logs
 Team game logs, one row per club per finished game (regular season and postseason): opponent, score, result, running record, starting pitcher, the club's wOBA and xwOBA that day, our pre-game win probability, days since the last game and miles travelled from the previous ballpark.
 
-- `data/team-game-logs.csv` (4938 rows, 30 columns)
+- `data/team-game-logs.csv` (4938 rows, 32 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=team-game-logs
 
@@ -150,21 +150,21 @@ Live JSON: https://dugoutnightly.com/api/open?part=postseason-series
 ### game-excitement
 Win-probability summary of every finished game (regular season and postseason), one row per game, from our win expectancy model: excitement index (total win probability moved), biggest single swing, average and peak leverage, go-ahead plays, the largest deficit the winner overcame, the winner's lowest win probability and a walk-off flag.
 
-- `data/game-excitement.csv` (2469 rows, 17 columns)
+- `data/game-excitement.csv` (2469 rows, 19 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=game-excitement
 
 ### batter-game-logs
 Batter game logs for the current season (regular season and postseason), one row per player per game with a plate appearance or a baserunning event: box score line plus batted balls, average exit velocity, xwOBA, run expectancy added (RE24) and win probability added (WPA) in that game.
 
-- `data/batter-game-logs.csv` (50770 rows, 33 columns)
+- `data/batter-game-logs.csv` (50770 rows, 35 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=batter-game-logs
 
 ### pitcher-game-logs
 Pitcher game logs for the current season (regular season and postseason), one row per pitcher per appearance: role, innings, hits, runs, walks, strikeouts, pitches, decision, game score, swinging and called strikes, CSW %, fastball velocity, xwOBA allowed, RE24 and WPA in that game.
 
-- `data/pitcher-game-logs.csv` (21208 rows, 35 columns)
+- `data/pitcher-game-logs.csv` (21208 rows, 37 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=pitcher-game-logs
 
@@ -276,7 +276,7 @@ Live JSON: https://dugoutnightly.com/api/open?part=league-daily
 ### biggest-plays
 The 1,000 plate appearances that moved win probability the most this season (regular season and postseason), from our win expectancy model: date, inning, outs, base state, score, batter, pitcher, event, runs, win probability added, leverage index and the home team's win probability before and after.
 
-- `data/biggest-plays.csv` (1000 rows, 22 columns)
+- `data/biggest-plays.csv` (1000 rows, 24 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=biggest-plays
 
@@ -367,14 +367,14 @@ Live JSON: https://dugoutnightly.com/api/open?part=playoff-odds
 ### game-predictions
 Our pre-game win probabilities for every game this season against the result, one row per game: home win probability, both clubs' ratings, starting pitchers, the Elo-point components of the home edge (home field, results, bats, bullpen, starters) and the final score. Model probabilities, not betting odds; this season's were computed after the fact from data available before each first pitch, with a model trained on the previous season.
 
-- `data/game-predictions.csv` (2469 rows, 24 columns)
+- `data/game-predictions.csv` (2469 rows, 26 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=game-predictions
 
 ### dfs-projections
 Daily fantasy projections against results for every starter this season (lineup batters and starting pitchers), one row per player per game: our walk-forward projection made only from earlier games, floor, ceiling and boom probability under DraftKings and FanDuel classic scoring, the fantasy points actually scored and the projection's components. No salaries.
 
-- `data/dfs-projections.csv` (49380 rows, 29 columns)
+- `data/dfs-projections.csv` (49380 rows, 31 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=dfs-projections
 
@@ -402,37 +402,75 @@ Live JSON: https://dugoutnightly.com/api/open?part=umpires
 ### game-context
 Conditions of every MLB game: ballpark coordinates, altitude and roof, day or night, first-pitch temperature, humidity, precipitation, wind relative to the field (out to center and across) and air density.
 
-- `data/game-context.csv` (4946 rows, 29 columns)
+- `data/game-context.csv` (4946 rows, 31 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=game-context
 
 ### team-travel
 Travel and rest for every club and game: miles flown, time zones crossed and direction, rest days, games in the last seven days, day game after a night game and game number on the road trip.
 
-- `data/team-travel.csv` (14752 rows, 17 columns)
+- `data/team-travel.csv` (14752 rows, 19 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=team-travel
 
 ### umpire-games
 Home plate umpire scorecards, one row per game this season (regular season and postseason): umpire, called pitches, correct calls, accuracy, called strikes versus expected, missed calls, runs moved, favour to the home team and to pitchers in runs, consistency and ABS challenges.
 
-- `data/umpire-games.csv` (2469 rows, 23 columns)
+- `data/umpire-games.csv` (2469 rows, 25 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=umpire-games
 
 ### missed-calls
 Every missed ball-strike call this season by our rulebook-zone model, one row per pitch: game, umpire, inning, count, batter, pitcher, the call made, how many inches it missed by, the run value moved, leverage index, leverage-weighted impact and whether an ABS challenge overturned it. Derived measures only, no pitch coordinates.
 
-- `data/missed-calls.csv` (26422 rows, 20 columns)
+- `data/missed-calls.csv` (26422 rows, 22 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=missed-calls
 
 ### abs-challenges
 Every ABS (automated ball-strike) challenge this season, one row per challenged pitch: game, inning, count, the club and player who challenged and his role, batter, pitcher, home plate umpire, the umpire's original call, whether it was overturned, and for calls our zone model also graded as missed, the inches missed and run value.
 
-- `data/abs-challenges.csv` (8049 rows, 22 columns)
+- `data/abs-challenges.csv` (8049 rows, 24 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=abs-challenges
+
+### batter-game-xstats
+Expected stats and run values of every batter in every game of the current season (regular season and postseason), one row per batter per game: plate appearances and batted balls graded by our models, expected hits, expected batting average (xBA), xBA and xwOBA on contact, xwOBA per plate appearance, run expectancy added (RE24), win probability added (WPA) and average leverage, with the game's start and end time in UTC. Every number is a Dugout Nightly model output (our expected-stats, run expectancy and win expectancy models) under CC BY 4.0; official box-score statistics are deliberately not included.
+
+- `data/batter-game-xstats.csv` (50460 rows, 21 columns)
+
+Live JSON: https://dugoutnightly.com/api/open?part=batter-game-xstats
+
+### pitcher-game-xstats
+Expected stats allowed and run values of every pitcher in every game of the current season (regular season and postseason), one row per pitcher per game: role, batters faced and batted balls graded by our models, expected hits allowed, xBA and xwOBA allowed (overall and on contact), run expectancy saved (RE24), win probability added (WPA), leverage when entering and on average, and the CSW, whiff and chase rates we compute from every pitch, with the game's start and end time in UTC. Every number is a Dugout Nightly model output or our own pitch-by-pitch calculation under CC BY 4.0; official box-score statistics are deliberately not included.
+
+- `data/pitcher-game-xstats.csv` (21203 rows, 26 columns)
+
+Live JSON: https://dugoutnightly.com/api/open?part=pitcher-game-xstats
+
+## Point-in-time and versions
+
+- Data as of: **2026-12-21T10:08:13Z** (time of this export, UTC). Each table reflects Dugout Nightly's live data at that moment; the most recent data refresh behind these tables was 2026-12-21T10:02:29.885Z (per table: `datapackage.json`, field `data_as_of`).
+- Model version: `lw,re,we,xw:2026-12-15; po,dfs:2026-12-07; gp(dn-gp-1):2026-12-21; mx(dn-mx-1):2026-12-20; code 34494703` (model identifiers published by the site's open API and the short hash of the site code in production when the export ran). The same value is in `datapackage.json` (`model_version`).
+- This GitHub / Hugging Face / Kaggle copy is **overwritten every week** and current-season tables are recomputed, so figures can change between weeks (late corrections, model retraining). For point-in-time research (backtests, reproducible papers) use the **monthly Zenodo versions**: each one is frozen, never edited, and has its own DOI (all versions: https://doi.org/10.5281/zenodo.24930467).
+- Game, match and fight times: `start_utc` and `end_utc` are ISO 8601 UTC. `end_utc` is filled only from a recorded time (never estimated) and is empty when unknown or when the game has not finished.
+  - start_utc: Actual first-pitch time from the official game feed (UTC, to the second); the scheduled start time for games without a recorded first pitch (games not yet played).
+  - end_utc: Wall-clock end of the game's last play as recorded in the official play-by-play (UTC, to the second), available for every finished game since 2025 (100% of completed games); null for games not finished, cancelled or postponed.
+  - `games`: end_utc filled in 2469 of 2469 rows (earliest 2026-03-26)
+  - `team-game-logs`: end_utc filled in 4938 of 4938 rows (earliest 2026-03-26)
+  - `game-excitement`: end_utc filled in 2469 of 2469 rows (earliest 2026-03-26)
+  - `batter-game-logs`: end_utc filled in 50770 of 50770 rows (earliest 2026-03-26)
+  - `pitcher-game-logs`: end_utc filled in 21208 of 21208 rows (earliest 2026-03-26)
+  - `biggest-plays`: end_utc filled in 1000 of 1000 rows (earliest 2026-03-27)
+  - `game-predictions`: end_utc filled in 2469 of 2469 rows (earliest 2026-03-26)
+  - `dfs-projections`: end_utc filled in 49380 of 49380 rows (earliest 2026-03-26)
+  - `game-context`: end_utc filled in 4946 of 4946 rows (earliest 2025-03-18)
+  - `team-travel`: end_utc filled in 9892 of 14752 rows (earliest 2025-03-18)
+  - `umpire-games`: end_utc filled in 2469 of 2469 rows (earliest 2026-03-26)
+  - `missed-calls`: end_utc filled in 26422 of 26422 rows (earliest 2026-03-26)
+  - `abs-challenges`: end_utc filled in 8049 of 8049 rows (earliest 2026-03-26)
+  - `batter-game-xstats`: end_utc filled in 50460 of 50460 rows (earliest 2026-03-26)
+  - `pitcher-game-xstats`: end_utc filled in 21203 of 21203 rows (earliest 2026-03-26)
 
 ## How to cite
 DOI: [10.5281/zenodo.24930467](https://doi.org/10.5281/zenodo.24930467) (Zenodo, always resolves to the latest version)
