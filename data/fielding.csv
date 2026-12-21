@@ -2258,8 +2258,8 @@ season,player_id,name,team,position,outs_played,chances,plays_made,expected_play
 2026,805999,A.J. Ewing,NYM,2B,30,2,0,0.7,-0.7,-0.5,0,0,0,0,0,0,0,0,0,-0.5
 2026,807713,Matt Shaw,CHC,1B,30,2,2,1.9,0.1,0,0,0,0,0,0,0,0,0,0,0
 2026,663559,Bailey Falter,KC,P,29,1,0,0.2,-0.2,-0.2,0,0,0,0,0,0,0,0,0,-0.2
-2026,669270,Joel Kuhnel,SF,P,29,1,1,0.9,0.1,0.1,0,0,0,0,0,0,0,0,0,0.1
 2026,669270,Joel Kuhnel,MIL,P,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2026,669270,Joel Kuhnel,SF,P,29,1,1,0.9,0.1,0.1,0,0,0,0,0,0,0,0,0,0.1
 2026,675916,James Karinchak,ATL,P,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,676051,Codi Heuer,CLE,P,29,1,0,0.5,-0.5,-0.4,0,0,0,0,0,0,0,0,0,-0.4
 2026,695445,Chase Lee,TOR,P,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -2514,8 +2514,8 @@ season,player_id,name,team,position,outs_played,chances,plays_made,expected_play
 2026,665828,Oswaldo Cabrera,NYY,2B,16,1,1,1.1,-0.1,0,0,0,0,0,0,0,0,0,0,0
 2026,672021,Eric Cerantola,KC,P,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,672442,Yovanny Cruz,NYY,P,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026,676760,Ron Marinaccio,CIN,P,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,676760,Ron Marinaccio,PIT,P,16,1,1,0.3,0.7,0.5,0,0,0,0,0,0,0,0,0,0.5
+2026,676760,Ron Marinaccio,CIN,P,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,688297,Chris Roycroft,STL,P,16,4,1,3.1,-2.1,-1.6,0,0,0,0,0,0,0,0,0,-1.6
 2026,694646,Chayce McDermott,NYM,P,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,694820,Braxton Roxby,SF,P,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -2654,8 +2654,8 @@ season,player_id,name,team,position,outs_played,chances,plays_made,expected_play
 2026,622761,Jorge Mateo,TB,DH,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,623381,Thomas Pannone,MIL,P,9,1,1,0.9,0.1,0.1,0,0,0,0,0,0,0,0,0,0.1
 2026,623437,Justin Topa,NYY,P,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-2026,642152,Lou Trivino III,PHI,P,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,642152,Lou Trivino III,BAL,P,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2026,642152,Lou Trivino III,PHI,P,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,643217,Andrew Benintendi,CWS,RF,9,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0
 2026,643396,Isiah Kiner-Falefa,BOS,1B,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,656212,Charlie Barnes,CHC,P,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -2845,8 +2845,8 @@ season,player_id,name,team,position,outs_played,chances,plays_made,expected_play
 2026,605441,Yacksel Ríos,CHC,P,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,642585,Félix Bautista,BAL,P,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,664238,Dylan Moore,PHI,P,5,1,1,0.9,0.1,0.1,0,0,0,0,0,0,0,0,0,0.1
-2026,680689,Lyon Richardson,MIL,P,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,680689,Lyon Richardson,CIN,P,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2026,680689,Lyon Richardson,MIL,P,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,680728,Adrian Del Castillo,AZ,P,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,681806,Andrew Wantz,TB,P,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 2026,693713,Emiliano Teodo,TEX,P,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

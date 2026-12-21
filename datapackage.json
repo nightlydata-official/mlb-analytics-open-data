@@ -2,8 +2,8 @@
  "name": "mlb-analytics-open-data",
  "title": "MLB Analytics Open Data (Dugout Nightly)",
  "description": "Weekly MLB batting and pitching with expected stats, pitch arsenals, games, ballparks and run value models. Updated weekly from https://dugoutnightly.com.",
- "version": "2026.12.15",
- "created": "2026-12-15T19:41:23.555Z",
+ "version": "2026.12.21",
+ "created": "2026-12-21T06:12:10.879Z",
  "homepage": "https://dugoutnightly.com/data-license",
  "licenses": [
   {
@@ -5666,6 +5666,260 @@
      {
       "name": "url",
       "description": "Page with more detail on the source site",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "game-context",
+   "path": "data/game-context.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Conditions of every MLB game: ballpark coordinates, altitude and roof, day or night, first-pitch temperature, humidity, precipitation, wind relative to the field (out to center and across) and air density.",
+   "schema": {
+    "fields": [
+     {
+      "name": "game_pk",
+      "description": "Game pk",
+      "type": "integer"
+     },
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "game_type",
+      "description": "Game type",
+      "type": "string"
+     },
+     {
+      "name": "away",
+      "description": "Away team",
+      "type": "string"
+     },
+     {
+      "name": "home",
+      "description": "Home team",
+      "type": "string"
+     },
+     {
+      "name": "venue_id",
+      "description": "Venue identifier",
+      "type": "integer"
+     },
+     {
+      "name": "ballpark",
+      "description": "Ballpark",
+      "type": "string"
+     },
+     {
+      "name": "elevation_ft",
+      "description": "Elevation feet",
+      "type": "integer"
+     },
+     {
+      "name": "field_azimuth_deg",
+      "description": "Field azimuth deg",
+      "type": "number"
+     },
+     {
+      "name": "roof_status",
+      "description": "Roof status",
+      "type": "string"
+     },
+     {
+      "name": "day_night",
+      "description": "Day night",
+      "type": "string"
+     },
+     {
+      "name": "local_hour",
+      "description": "Local hour",
+      "type": "number"
+     },
+     {
+      "name": "weather_status",
+      "description": "Weather status",
+      "type": "string"
+     },
+     {
+      "name": "obs_lag_min",
+      "description": "Obs lag minutes",
+      "type": "integer"
+     },
+     {
+      "name": "temp_f",
+      "description": "Temp f",
+      "type": "number"
+     },
+     {
+      "name": "dew_f",
+      "description": "Dew f",
+      "type": "number"
+     },
+     {
+      "name": "humidity_pct",
+      "description": "Humidity percentage",
+      "type": "integer"
+     },
+     {
+      "name": "wind_mph",
+      "description": "Wind mph",
+      "type": "number"
+     },
+     {
+      "name": "wind_from_deg",
+      "description": "Wind from deg",
+      "type": "integer"
+     },
+     {
+      "name": "wind_out_mph",
+      "description": "Wind out mph",
+      "type": "number"
+     },
+     {
+      "name": "wind_cross_mph",
+      "description": "Wind cross mph",
+      "type": "number"
+     },
+     {
+      "name": "wind_relative",
+      "description": "Wind relative",
+      "type": "string"
+     },
+     {
+      "name": "precip_mm",
+      "description": "Precip mm",
+      "type": "number"
+     },
+     {
+      "name": "pressure_hpa",
+      "description": "Pressure hpa",
+      "type": "number"
+     },
+     {
+      "name": "air_density_kg_m3",
+      "description": "Air density kg m 3",
+      "type": "number"
+     },
+     {
+      "name": "smoke_haze",
+      "description": "Smoke haze",
+      "type": "boolean"
+     },
+     {
+      "name": "weather_station_km",
+      "description": "Weather station km",
+      "type": "number"
+     },
+     {
+      "name": "url",
+      "description": "Page with more detail on the source site",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "team-travel",
+   "path": "data/team-travel.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Travel and rest for every club and game: miles flown, time zones crossed and direction, rest days, games in the last seven days, day game after a night game and game number on the road trip.",
+   "schema": {
+    "fields": [
+     {
+      "name": "game_pk",
+      "description": "Game pk",
+      "type": "integer"
+     },
+     {
+      "name": "date",
+      "description": "Date",
+      "type": "string"
+     },
+     {
+      "name": "season",
+      "description": "Season (year the season starts or is played)",
+      "type": "integer"
+     },
+     {
+      "name": "team",
+      "description": "Team (abbreviation or name)",
+      "type": "string"
+     },
+     {
+      "name": "home",
+      "description": "Home team",
+      "type": "boolean"
+     },
+     {
+      "name": "previous_game_pk",
+      "description": "Previous game pk",
+      "type": "integer"
+     },
+     {
+      "name": "previous_ballpark_id",
+      "description": "Previous ballpark identifier",
+      "type": "integer"
+     },
+     {
+      "name": "previous_ballpark",
+      "description": "Previous ballpark",
+      "type": "string"
+     },
+     {
+      "name": "travel_km",
+      "description": "Travel km",
+      "type": "number"
+     },
+     {
+      "name": "travel_miles",
+      "description": "Travel miles",
+      "type": "integer"
+     },
+     {
+      "name": "time_zones",
+      "description": "Time zones",
+      "type": "integer"
+     },
+     {
+      "name": "rest_days",
+      "description": "Rest days",
+      "type": "integer"
+     },
+     {
+      "name": "games_last_7_days",
+      "description": "Games last 7 days",
+      "type": "integer"
+     },
+     {
+      "name": "km_last_7_days",
+      "description": "Km last 7 days",
+      "type": "integer"
+     },
+     {
+      "name": "day_after_night",
+      "description": "Day after night",
+      "type": "boolean"
+     },
+     {
+      "name": "road_trip_game",
+      "description": "Road trip game",
+      "type": "integer"
+     },
+     {
+      "name": "status",
+      "description": "Status",
       "type": "string"
      }
     ]

@@ -3,7 +3,7 @@
 
 Weekly MLB batting and pitching with expected stats, pitch arsenals, games, ballparks and run value models. Updated every week from the live data on [dugoutnightly.com](https://dugoutnightly.com/data-license?utm_source=github).
 
-Last update: **2026-12-15** · 57 tables · License: **CC BY 4.0**
+Last update: **2026-12-21** · 59 tables · License: **CC BY 4.0**
 
 ## Quick start
 
@@ -398,6 +398,20 @@ Home plate umpire season lines, one row per umpire this season: games, called pi
 - `data/umpires.csv` (91 rows, 22 columns)
 
 Live JSON: https://dugoutnightly.com/api/open?part=umpires
+
+### game-context
+Conditions of every MLB game: ballpark coordinates, altitude and roof, day or night, first-pitch temperature, humidity, precipitation, wind relative to the field (out to center and across) and air density.
+
+- `data/game-context.csv` (4946 rows, 29 columns)
+
+Live JSON: https://dugoutnightly.com/api/open?part=game-context
+
+### team-travel
+Travel and rest for every club and game: miles flown, time zones crossed and direction, rest days, games in the last seven days, day game after a night game and game number on the road trip.
+
+- `data/team-travel.csv` (14752 rows, 17 columns)
+
+Live JSON: https://dugoutnightly.com/api/open?part=team-travel
 
 ### umpire-games
 Home plate umpire scorecards, one row per game this season (regular season and postseason): umpire, called pitches, correct calls, accuracy, called strikes versus expected, missed calls, runs moved, favour to the home team and to pitchers in runs, consistency and ABS challenges.
