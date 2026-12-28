@@ -72,11 +72,11 @@ season,model,target,sample,bin,bin_low,bin_high,n,predicted,actual
 2026,matchup,xwoba,walk_forward_deciles,1,,,2596,0.2568,0.2523
 2026,matchup,xwoba,walk_forward_deciles,2,,,2596,0.2795,0.2766
 2026,matchup,xwoba,walk_forward_deciles,3,,,2596,0.2914,0.2981
-2026,matchup,xwoba,walk_forward_deciles,4,,,2596,0.3009,0.2922
-2026,matchup,xwoba,walk_forward_deciles,5,,,2595,0.3093,0.3142
+2026,matchup,xwoba,walk_forward_deciles,4,,,2596,0.3009,0.2919
+2026,matchup,xwoba,walk_forward_deciles,5,,,2595,0.3093,0.3145
 2026,matchup,xwoba,walk_forward_deciles,6,,,2595,0.3178,0.3194
-2026,matchup,xwoba,walk_forward_deciles,7,,,2595,0.3266,0.3104
-2026,matchup,xwoba,walk_forward_deciles,8,,,2595,0.3358,0.3244
+2026,matchup,xwoba,walk_forward_deciles,7,,,2595,0.3266,0.3103
+2026,matchup,xwoba,walk_forward_deciles,8,,,2595,0.3358,0.3245
 2026,matchup,xwoba,walk_forward_deciles,9,,,2595,0.3484,0.3482
 2026,matchup,xwoba,walk_forward_deciles,10,,,2595,0.3744,0.3666
 2026,playoff_odds,made_playoffs,season_snapshots,1,0,0.05,164,0.0111,0
