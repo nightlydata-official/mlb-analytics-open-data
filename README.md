@@ -3,7 +3,7 @@
 
 Weekly MLB batting and pitching with expected stats, pitch arsenals, games, ballparks and run value models. Updated every week from the live data on [dugoutnightly.com](https://dugoutnightly.com/data-license?utm_source=github).
 
-Last update: **2026-12-28** · 61 tables · License: **CC BY 4.0**
+Last update: **2026-12-29** · 60 tables · License: **CC BY 4.0**
 
 ## Quick start
 
@@ -371,13 +371,6 @@ Our pre-game win probabilities for every game this season against the result, on
 
 Live JSON: https://dugoutnightly.com/api/open?part=game-predictions
 
-### dfs-projections
-Daily fantasy projections against results for every starter this season (lineup batters and starting pitchers), one row per player per game: our walk-forward projection made only from earlier games, floor, ceiling and boom probability under DraftKings and FanDuel classic scoring, the fantasy points actually scored and the projection's components. No salaries.
-
-- `data/dfs-projections.csv` (49380 rows, 31 columns)
-
-Live JSON: https://dugoutnightly.com/api/open?part=dfs-projections
-
 ### model-calibration
 Calibration of our models, one row per model, target, sample and probability bin: bin bounds, cases, the average prediction and what actually happened, for win expectancy, expected batting average, the matchup model (K, BB, HR, xwOBA), playoff odds, game predictions, the fielding out model and the fantasy projections.
 
@@ -450,8 +443,8 @@ Live JSON: https://dugoutnightly.com/api/open?part=pitcher-game-xstats
 
 ## Point-in-time and versions
 
-- Data as of: **2026-12-28T06:11:42Z** (time of this export, UTC). Each table reflects Dugout Nightly's live data at that moment; the most recent data refresh behind these tables was 2026-12-28T06:06:17.245Z (per table: `datapackage.json`, field `data_as_of`).
-- Model version: `lw,re,we,xw:2026-12-23; po,dfs:2026-12-07; gp(dn-gp-1):2026-12-28; mx(dn-mx-1):2026-12-27; code 02cc907c` (model identifiers published by the site's open API and the short hash of the site code in production when the export ran). The same value is in `datapackage.json` (`model_version`).
+- Data as of: **2026-12-29T16:44:02Z** (time of this export, UTC). Each table reflects Dugout Nightly's live data at that moment; the most recent data refresh behind these tables was 2026-12-29T16:39:15.549Z (per table: `datapackage.json`, field `data_as_of`).
+- Model version: `lw,re,we,xw:2026-12-23; po,dfs:2026-12-07; gp(dn-gp-1):2026-12-29; mx(dn-mx-1):2026-12-29; code 711dbd98` (model identifiers published by the site's open API and the short hash of the site code in production when the export ran). The same value is in `datapackage.json` (`model_version`).
 - This GitHub / Hugging Face / Kaggle copy is **overwritten every week** and current-season tables are recomputed, so figures can change between weeks (late corrections, model retraining). For point-in-time research (backtests, reproducible papers) use the **monthly Zenodo versions**: each one is frozen, never edited, and has its own DOI (all versions: https://doi.org/10.5281/zenodo.24930467).
 - Game, match and fight times: `start_utc` and `end_utc` are ISO 8601 UTC. `end_utc` is filled only from a recorded time (never estimated) and is empty when unknown or when the game has not finished.
   - start_utc: Actual first-pitch time from the official game feed (UTC, to the second); the scheduled start time for games without a recorded first pitch (games not yet played).
@@ -463,7 +456,6 @@ Live JSON: https://dugoutnightly.com/api/open?part=pitcher-game-xstats
   - `pitcher-game-logs`: end_utc filled in 21208 of 21208 rows (earliest 2026-03-26)
   - `biggest-plays`: end_utc filled in 1000 of 1000 rows (earliest 2026-03-27)
   - `game-predictions`: end_utc filled in 2469 of 2469 rows (earliest 2026-03-26)
-  - `dfs-projections`: end_utc filled in 49380 of 49380 rows (earliest 2026-03-26)
   - `game-context`: end_utc filled in 4946 of 4946 rows (earliest 2025-03-18)
   - `team-travel`: end_utc filled in 9892 of 14752 rows (earliest 2025-03-18)
   - `umpire-games`: end_utc filled in 2469 of 2469 rows (earliest 2026-03-26)
